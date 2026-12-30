@@ -1,0 +1,33 @@
+/* Tailwind outputs these as :root variables and also creates classes from them,
+   e.g. --color-navy gives text-navy, bg-navy and border-navy. */
+@theme static {
+  /* Brand colours */
+  --color-navy: #081870;
+  --color-purple: #7028e0;
+
+  /* Neutral colours */
+  --color-bg: #ffffff;
+  --color-text: #16181d;
+  --color-muted: #5c6370;
+  --color-border: #e2e4e9;
+
+  /* Font families */
+  --font-figtree: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
+  --font-poppins: 'Poppins', system-ui, sans-serif;
+  --font-inter: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* Where each font is used */
+  --font-heading: var(--font-figtree);
+  --font-ui: var(--font-poppins);
+  --font-body: var(--font-inter);
+}
+
+:root {
+  --header-height: 68px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 80px;
+  }
+}

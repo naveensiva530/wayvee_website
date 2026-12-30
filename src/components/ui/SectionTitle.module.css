@@ -1,0 +1,47 @@
+.block {
+  --accent: var(--color-purple);
+  --ink: var(--color-navy);
+}
+
+.dark {
+  --accent: #b48cff;
+  --ink: #ffffff;
+}
+
+.centred {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.label svg {
+  width: 14px;
+  color: var(--accent);
+}
+
+.title {
+  max-width: 17em;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--title-size, clamp(2rem, 4.1vw, 3.5rem));
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.title em {
+  display: block;
+  color: var(--accent);
+  font-weight: 500;
+}

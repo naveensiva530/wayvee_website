@@ -1,0 +1,186 @@
+.modules {
+  padding-block: 72px;
+  background: var(--color-navy);
+  color: #ffffff;
+}
+
+.label {
+  margin-bottom: 12px;
+  color: #c3a2ff;
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+.title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.title span {
+  display: block;
+}
+
+.endless {
+  color: #c3a2ff;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 4px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  scale: 0;
+}
+
+.seen .module {
+  scale: 1;
+  animation: pop 0.45s calc(var(--index) * 0.025s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+/* Fewer rows on small screens. */
+.module:nth-child(n + 25) {
+  display: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 17px;
+  background: #ffffff;
+  /* Grows upwards, so it never covers its own name. */
+  transform-origin: bottom;
+  transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.icon img {
+  width: 58%;
+  height: 58%;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: 48px;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 24em;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.count strong {
+  color: #c3a2ff;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+}
+
+@media (hover: hover) {
+  .module:hover .icon {
+    scale: 1.25;
+  }
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+
+  .module {
+    font-size: 0.875rem;
+  }
+
+  .icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .modules {
+    padding-block: 112px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 34px 12px;
+    margin-top: 64px;
+  }
+
+  .module:nth-child(n + 25) {
+    display: flex;
+  }
+
+  .icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 24px;
+  }
+
+  .more {
+    margin-top: 64px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .grid {
+    column-gap: 6px;
+  }
+
+  .module {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module,
+  .seen .module {
+    scale: none;
+    animation: none;
+  }
+
+  .icon {
+    transition: none;
+  }
+}

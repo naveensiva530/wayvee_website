@@ -1,0 +1,198 @@
+import { useEffect } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+
+gsap.registerPlugin(ScrollTrigger, SplitText)
+
+/* How far a picture is closed before it opens. */
+const CLOSED = { sides: 'inset(0% 50% 0% 50% round 24px)', middle: 'inset(50% 0% 50% 0% round 24px)' }
+const SIDES = { up: { y: 40 }, left: { x: -60 }, right: { x: 60 } }
+
+/* The delays in the pages are written for calm motion; everything runs much faster now. */
+const delayOf = (el) => Number(el.dataset.delay ?? 0) * 0.2
+
+/* Scroll motion for everything inside "ref". Elements ask for it with an attribute:
+   data-chars            letters slide in from the right, one after the other
+   data-fade="up"        fades in from below, "left" or "right"; data-delay in seconds
+   data-open="sides"     a picture opens from its centre to the sides, "middle" up and down;
+                         the element inside it zooms out at the same time;
+                         data-start changes the place where it begins
+   data-pop              grows from nothing
+                         both close again when they leave the screen, and open on return
+   data-drift="left"     moves sideways from that side while scrolling, or "right"
+   data-spin             turns while scrolling; [data-still] inside stays upright
+   data-parallax         the picture inside moves slower than the page
+   data-grow             opens from left to right
+   data-draw             a line (with pathLength 1) draws itself while scrolling, "play" by itself once in view
+   data-leave="fade"     sinks and fades while its section leaves at the top, "near" comes closer
+   data-lag              a column that moves against the ones beside it, only where columns are side by side
+   data-count            the number inside counts up
+   Sections in [data-under] stand still: they are uncovered by the one above, see Curtains.
+   With reduced motion nothing moves and everything is visible. */
+export default function useMotion(ref) {
+  useEffect(() => {
+    const root = ref.current
+    const media = gsap.matchMedia()
+
+    media.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        const each = (name, run) =>
+          root.querySelectorAll(`[data-${name}]`).forEach((el) => {
+            if (!el.closest('[data-under]')) run(el, el.dataset[name])
+          })
+        const scrub = (trigger, start = 'top bottom', end = 'bottom top') => ({
+          trigger,
+          start,
+          end,
+          scrub: 0.1,
+        })
+
+        /* Plays while the trigger is on screen and runs backwards, a little faster, when it leaves
+           at the top or at the bottom. */
+        const whileSeen = (animation, trigger, start) =>
+          ScrollTrigger.create({
+            trigger,
+            start,
+            end: 'bottom 35%',
+            onToggle: ({ isActive }) =>
+              isActive ? animation.timeScale(1).play() : animation.timeScale(1.4).reverse(),
+          })
+
+        const splits = []
+        each('chars', (el) => {
+          const split = new SplitText(el, { type: 'words,chars' })
+          splits.push(split)
+          gsap.from(split.chars, {
+            x: 50,
+            opacity: 0,
+            duration: 0.25,
+            stagger: 0.007,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 90%' },
+          })
+        })
+
+        each('fade', (el, side) => {
+          gsap.from(el, {
+            ...SIDES[side],
+            opacity: 0,
+            duration: 0.3,
+            delay: delayOf(el),
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 95%' },
+          })
+        })
+
+        each('open', (el, way) => {
+          const delay = delayOf(el)
+          const opening = gsap
+            .timeline({ paused: true, defaults: { duration: 0.45, ease: 'power2.out' } })
+            .fromTo(
+              el,
+              { clipPath: CLOSED[way] },
+              { clipPath: 'inset(0% 0% 0% 0% round 24px)', clearProps: 'clipPath' },
+              delay,
+            )
+            .from(el.firstElementChild, { scale: 1.3, duration: 0.55, ease: 'power2.out' }, delay)
+          whileSeen(opening, el, el.dataset.start ?? 'top 80%')
+        })
+
+        each('pop', (el) => {
+          const growing = gsap
+            .timeline({ paused: true })
+            .from(el, { scale: 0, duration: 0.3, ease: 'back.out(1.4)' }, delayOf(el))
+          whileSeen(growing, el.parentElement, 'top 80%')
+        })
+
+        each('drift', (el, side) => {
+          const from = side === 'left' ? -12 : 12
+          gsap.fromTo(
+            el,
+            { xPercent: from },
+            { xPercent: -from / 3, ease: 'none', scrollTrigger: scrub(el.parentElement) },
+          )
+        })
+
+        each('spin', (el) => {
+          const turn = { ease: 'none', scrollTrigger: scrub(el.parentElement) }
+          gsap.fromTo(el, { rotate: 0 }, { rotate: 180, ...turn })
+          const still = el.querySelector('[data-still]')
+          if (still) gsap.fromTo(still, { rotate: 0 }, { rotate: -180, ...turn })
+        })
+
+        each('parallax', (el) => {
+          gsap.fromTo(
+            el.querySelector('img'),
+            { yPercent: -8, scale: 1.18 },
+            { yPercent: 8, scale: 1.18, ease: 'none', scrollTrigger: scrub(el) },
+          )
+        })
+
+        each('grow', (el) => {
+          gsap.from(el, {
+            clipPath: 'inset(0 100% 0 0 round 16px)',
+            duration: 1,
+            delay: delayOf(el),
+            ease: 'power3.out',
+            clearProps: 'clipPath',
+            scrollTrigger: { trigger: el.parentElement, start: 'top 80%' },
+          })
+        })
+
+        each('draw', (el) => {
+          /* "play" draws by itself once in view, and hides the dots of round line ends until then. */
+          if (el.dataset.draw === 'play') {
+            const delay = 0.1 + delayOf(el)
+            const drawing = gsap
+              .timeline({ paused: true })
+              .from(el, { strokeDashoffset: 1, duration: 0.45, ease: 'power2.inOut' }, delay)
+              .from(el, { opacity: 0, duration: 0.1 }, delay + 0.1)
+            whileSeen(drawing, el.parentElement, 'top 92%')
+            return
+          }
+          gsap.from(el, {
+            strokeDashoffset: 1,
+            ease: 'none',
+            scrollTrigger: scrub(el.parentElement, 'top 85%', 'bottom 60%'),
+          })
+        })
+
+        each('leave', (el, way) => {
+          const fades = way === 'fade'
+          gsap.to(el, {
+            ...(fades ? { y: 110, opacity: 0 } : { scale: 1.09, transformOrigin: '50% 100%' }),
+            ease: 'none',
+            scrollTrigger: scrub(el.closest('section'), 'top top', fades ? 'bottom 45%' : 'bottom top'),
+          })
+        })
+
+        each('lag', (el) => {
+          if (window.innerWidth < 700) return
+          gsap.fromTo(el, { y: 50 }, { y: -50, ease: 'none', scrollTrigger: scrub(el.parentElement) })
+        })
+
+        each('count', (el) => {
+          gsap.from(el, {
+            textContent: 0,
+            snap: { textContent: 1 },
+            duration: 1.6,
+            ease: 'power1.out',
+            scrollTrigger: { trigger: el, start: 'top 88%' },
+          })
+        })
+
+        return () => splits.forEach((split) => split.revert())
+      },
+    )
+
+    /* The fonts change the height of the page. */
+    let alive = true
+    document.fonts.ready.then(() => alive && ScrollTrigger.refresh())
+    return () => {
+      alive = false
+      media.revert()
+    }
+  }, [ref])
+}

@@ -1,0 +1,285 @@
+.footer {
+  position: relative;
+  overflow: clip;
+  background: radial-gradient(60% 70% at 78% 100%, rgb(112 40 224 / 0.38), transparent) var(--color-navy);
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* Very large, just above the scale. */
+.footer .start {
+  padding-block: clamp(48px, 5vw, 84px) clamp(28px, 2.4vw, 44px);
+  color: #ffffff;
+  font: 600 clamp(3rem, 12.4vw, 13rem)/1.1 var(--font-heading);
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.body {
+  position: relative;
+  padding-block: 66px 32px;
+}
+
+/* A scale with short and long marks. */
+.ruler {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.24);
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.3) 0 1px, transparent 1px 25px) 0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 12px, rgb(255 255 255 / 0.3) 12px 13px, transparent 13px 25px) 0 0 / 100% 9px no-repeat;
+}
+
+.lines {
+  display: none;
+}
+
+.inner {
+  position: relative;
+}
+
+.columns {
+  display: grid;
+  gap: 40px;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #b48cff;
+}
+
+.footer a:focus-visible {
+  outline: 3px solid #c3a2ff;
+  outline-offset: 3px;
+}
+
+.footer h2 {
+  margin: 0;
+  color: rgb(255 255 255 / 0.72);
+  font: 500 1rem/1.5 var(--font-ui);
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 250px;
+  aspect-ratio: 1;
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.badge img {
+  position: relative;
+  width: 34%;
+  height: auto;
+}
+
+.badge svg {
+  position: absolute;
+  inset: 0;
+  animation: round 22s linear infinite;
+}
+
+.badge text {
+  fill: #ffffff;
+  font: 600 23px var(--font-heading);
+  text-transform: uppercase;
+}
+
+@keyframes round {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.contact a {
+  display: block;
+  width: fit-content;
+  margin-top: 14px;
+  font: 400 1.5rem/1.3 var(--font-heading);
+}
+
+.contact .large {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.services a {
+  display: block;
+  width: fit-content;
+  margin-top: 14px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.menu a {
+  display: block;
+  width: fit-content;
+  color: #ffffff;
+  font: 400 1.75rem/1.85 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.offer {
+  max-width: 400px;
+  margin-top: 56px;
+}
+
+.footer .offer h2 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #ffffff;
+  font: 500 1.5rem/1.3 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.offer h2 svg {
+  width: 22px;
+  color: #b48cff;
+}
+
+.offer p {
+  margin: 12px 0 22px;
+}
+
+/* Looks like the field of a form, and leads to the contact page. */
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 5px 5px 26px;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 99px;
+  background: rgb(4 14 72 / 0.6);
+  font: 500 0.9375rem var(--font-ui);
+}
+
+.field span {
+  padding: 15px 30px;
+  border-radius: 99px;
+  background: var(--color-purple);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.field:hover span {
+  background: #8a49f0;
+}
+
+.legal {
+  margin: 56px 0 0;
+}
+
+@media (min-width: 600px) and (max-width: 999px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* Three lines at a quarter, a half and three quarters of the screen. */
+  .lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgb(255 255 255 / 0.18) calc(25% - 1px) 25%);
+  }
+
+  .columns {
+    --side: calc((100vw - min(100vw, 1280px)) / 2 + 20px);
+    --quarter: 25vw;
+    grid-template-columns: calc(var(--quarter) - var(--side)) var(--quarter) var(--quarter) 1fr;
+    gap: 0;
+  }
+
+  .badge {
+    width: min(268px, 100% - 12px);
+  }
+
+  .contact,
+  .services,
+  .menu {
+    padding-left: clamp(20px, 3.2vw, 50px);
+  }
+
+  .offer {
+    margin: 64px auto 0;
+  }
+}
+
+/* Wide screens: the first quarter needs room for the badge. */
+@media (min-width: 1600px) {
+  .inner {
+    max-width: none;
+    padding-inline: 6vw;
+  }
+
+  .columns {
+    --side: 6vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge svg {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The footer stands still for this long, while the letters of its first line arrive. */
+  .hold {
+    background: var(--color-navy);
+  }
+
+  .hold::after {
+    content: '';
+    display: block;
+    height: 100vh;
+  }
+
+  .footer {
+    position: sticky;
+    top: 40px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: calc(100vh - 40px);
+  }
+
+  /* On high screens the copyright stays at the bottom. */
+  .body,
+  .inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .offer {
+    width: 100%;
+  }
+
+  .legal {
+    margin-top: auto;
+    padding-top: 56px;
+  }
+}

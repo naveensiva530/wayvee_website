@@ -1,0 +1,251 @@
+.stage {
+  --ease: cubic-bezier(0.3, 0.9, 0.3, 1);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-purple);
+}
+
+/* A square. Everything inside is sized by its width (cqw). */
+.scene {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  width: 22cqw;
+  height: 22cqw;
+  margin: -11cqw 0 0 -11cqw;
+  border-radius: 5cqw;
+  background: #ffffff;
+  color: var(--color-navy);
+  translate: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
+}
+
+.tile img,
+.tile svg {
+  width: 9.6cqw;
+  transition: scale 0.5s var(--ease);
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 2.35cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.app {
+  scale: var(--scale);
+  transition:
+    translate 0.9s calc(var(--index) * 0.03s) var(--ease),
+    scale 0.9s calc(var(--index) * 0.03s) var(--ease);
+}
+
+/* The custom module drops into the free place after the standard apps. */
+[data-scene='loose'] .custom {
+  scale: 0;
+}
+
+[data-scene='development'] .custom {
+  transition:
+    translate 0.9s var(--ease),
+    scale 0.6s 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Tiles move to the new version one after another. */
+[data-scene='migration'] .app {
+  transition:
+    translate 0.7s calc(var(--index) * 0.13s) cubic-bezier(0.5, 0, 0.2, 1),
+    scale 0.7s calc(var(--index) * 0.13s) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+/* Small tiles have no room for a readable name, so the icon grows instead. */
+[data-scene='oldVersion'] .app .name,
+[data-scene='migration'] .app .name,
+[data-scene='integration'] .app .name {
+  opacity: 0;
+}
+
+[data-scene='oldVersion'] .app img,
+[data-scene='migration'] .app img,
+[data-scene='integration'] .app img {
+  scale: 1.45;
+  translate: 0 1.9cqw;
+}
+
+.frame,
+.version,
+.hub {
+  position: absolute;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    scale 0.7s var(--ease);
+}
+
+.frame {
+  scale: 0.8;
+}
+
+.oldFrame {
+  top: 60cqw;
+  left: 5cqw;
+  width: 35cqw;
+  height: 35cqw;
+  border: 0.5cqw dashed rgb(255 255 255 / 0.65);
+  border-radius: 6cqw;
+}
+
+.newFrame {
+  top: 5cqw;
+  left: 41cqw;
+  width: 54cqw;
+  height: 54cqw;
+  border-radius: 8cqw;
+  background: var(--color-navy);
+}
+
+.version {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: max(3.6cqw, 12px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.oldLabel {
+  bottom: 7cqw;
+  left: 44cqw;
+}
+
+.newLabel {
+  top: 8cqw;
+  right: 62cqw;
+}
+
+[data-scene='oldVersion'] :is(.frame, .version),
+[data-scene='migration'] :is(.frame, .version) {
+  opacity: 1;
+  scale: 1;
+}
+
+.hub {
+  inset: 32cqw;
+  border-radius: 7cqw;
+  background: var(--color-navy);
+  scale: 0.6;
+}
+
+[data-scene='integration'] .hub {
+  opacity: 1;
+  scale: 1;
+}
+
+.cables {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cable {
+  stroke: rgb(255 255 255 / 0.6);
+  stroke-width: 0.6;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+[data-scene='integration'] .cable {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.6s 0.6s ease-out;
+}
+
+/* A round dot that runs along each cable. */
+.signal {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 2;
+  opacity: 0;
+}
+
+[data-scene='integration'] .signal {
+  animation: exchange 2.4s 1.3s ease-in-out infinite alternate;
+}
+
+[data-scene='integration'] .signal:nth-child(even) {
+  animation-delay: 2.1s;
+}
+
+.system {
+  scale: 0;
+  transition: scale 0.25s;
+}
+
+[data-scene='integration'] .system {
+  scale: 1;
+  transition: scale 0.55s calc(0.25s + var(--index) * 0.09s) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.system svg {
+  color: var(--color-purple);
+}
+
+@keyframes exchange {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: -1;
+  }
+}
+
+/* The stage is small here, so the icons stand alone. */
+@media (max-width: 899px) {
+  .name {
+    display: none;
+  }
+
+  .tile img,
+  .tile svg {
+    width: 13cqw;
+  }
+
+  [data-scene] .app img {
+    scale: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  [data-scene] :is(.app, .system, .cable) {
+    transition: none !important;
+  }
+
+  [data-scene='integration'] .signal {
+    animation: none;
+  }
+}

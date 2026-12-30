@@ -1,0 +1,93 @@
+/* A sheet that slides over the section before it. */
+.problems {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  padding-block: 88px;
+  background: var(--color-purple);
+  color: #ffffff;
+}
+
+.problems h2 em {
+  color: #dccbff;
+}
+
+.columns {
+  display: grid;
+  gap: 52px;
+  margin-top: 40px;
+}
+
+.picture {
+  height: max(260px, 50vw);
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.past img {
+  filter: grayscale(1);
+  object-position: 66% 30%;
+}
+
+.columns h3 {
+  margin: 24px 0 10px;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns li {
+  padding-block: 14px;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+  line-height: 1.4;
+}
+
+.past li {
+  color: #eae0ff;
+}
+
+.present li {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.present small {
+  display: block;
+  color: #eae0ff;
+  font: 500 0.875rem/1.5 var(--font-ui);
+}
+
+@media (min-width: 900px) {
+  .columns {
+    grid-template-columns: 34fr 60fr;
+    gap: 6%;
+    align-items: end;
+  }
+
+  .past .picture {
+    height: 300px;
+  }
+
+  .present .picture {
+    height: 440px;
+  }
+
+  .present ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+}

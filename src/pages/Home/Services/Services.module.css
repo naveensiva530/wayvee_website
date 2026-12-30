@@ -1,0 +1,142 @@
+.section {
+  overflow: clip;
+  padding-block: 88px;
+  background: #ffffff;
+}
+
+.film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pause {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.pause svg {
+  width: 20px;
+}
+
+.pause:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 3px;
+}
+
+.words h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.words p {
+  max-width: 32em;
+  margin: 0 0 22px;
+  color: #4a5063;
+  font-size: 1.0625rem;
+}
+
+.words ul {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 30px;
+  padding: 0;
+  color: var(--color-navy);
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.words li {
+  display: flex;
+  gap: 10px;
+}
+
+.words li svg {
+  flex: none;
+  width: 20px;
+  height: 1.35em;
+  color: var(--color-purple);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin-top: 56px;
+  scroll-margin-top: 110px;
+}
+
+.picture {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+}
+
+.line {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 58fr 42fr;
+    gap: 6%;
+    align-items: center;
+    margin-top: 64px;
+  }
+
+  .row + .row {
+    margin-top: 150px;
+  }
+
+  .row:nth-of-type(even) {
+    grid-template-columns: 42fr 58fr;
+  }
+
+  .row:nth-of-type(even) .picture {
+    order: 1;
+  }
+
+  .picture {
+    aspect-ratio: 16 / 11;
+  }
+
+  .line {
+    position: absolute;
+    top: 100%;
+    left: 27%;
+    display: block;
+    width: 46%;
+    height: 150px;
+    fill: none;
+    stroke: var(--color-purple);
+    stroke-width: 3;
+  }
+
+  .line path {
+    stroke-dasharray: 1;
+  }
+
+  .row:nth-of-type(even) .line {
+    transform: scaleX(-1);
+  }
+}

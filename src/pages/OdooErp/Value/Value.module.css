@@ -1,0 +1,164 @@
+.value {
+  overflow: hidden;
+  padding-block: 72px;
+  background: var(--color-bg);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.scene {
+  display: grid;
+  gap: 40px;
+  margin-top: 36px;
+}
+
+.laptop {
+  width: min(100%, 520px);
+  margin-inline: auto;
+}
+
+.lines {
+  display: none;
+}
+
+.points {
+  display: grid;
+  gap: 22px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  opacity: 0;
+}
+
+.point img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.seen .point {
+  opacity: 1;
+  animation: show 0.5s calc(1s + var(--row) * 0.12s) backwards;
+}
+
+.seen .point img {
+  animation: pop 0.5s calc(1s + var(--row) * 0.12s) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 999px) {
+  .points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Four points on each side of the laptop. */
+@media (min-width: 1000px) {
+  .value {
+    padding-block: 112px;
+  }
+
+  .scene {
+    grid-template: repeat(4, minmax(112px, auto)) / 1fr 6% 42% 6% 1fr;
+    gap: 0;
+    align-items: center;
+    margin-top: 48px;
+  }
+
+  .laptop {
+    grid-area: 1 / 3 / -1 / 4;
+    width: 100%;
+  }
+
+  .points {
+    display: contents;
+  }
+
+  .point {
+    grid-area: var(--row) / var(--column);
+  }
+
+  /* The left side is mirrored, so all icons are next to the lines. */
+  .point:nth-child(-n + 4) {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .point img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .lines {
+    display: block;
+    width: 100%;
+    height: 100%;
+    stroke: #c9b2fa;
+    stroke-width: 2;
+    transform: scaleX(0);
+  }
+
+  .left {
+    grid-area: 1 / 2 / -1 / 3;
+    padding-left: 12px;
+    transform-origin: right;
+  }
+
+  .right {
+    grid-area: 1 / 4 / -1 / 5;
+    padding-right: 12px;
+    transform-origin: left;
+  }
+
+  /* They come out of the laptop towards the points. */
+  .seen .lines {
+    transform: none;
+    transition: transform 0.5s 0.8s ease-out;
+  }
+}
+
+@media (min-width: 1240px) {
+  .point {
+    font-size: 1.3125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seen :is(.point, .point img) {
+    animation: none;
+  }
+
+  .seen .lines {
+    transition: none;
+  }
+}

@@ -1,0 +1,62 @@
+/* Written twice to be stronger than the rules of Curtains. */
+.why.why {
+  display: block;
+  align-content: normal;
+  overflow: clip;
+  background: #ffffff;
+}
+
+.screen {
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding-block: 96px 40px;
+}
+
+.label {
+  margin: 0 0 20px;
+  color: var(--color-purple);
+  font: 600 1.0625rem/1.5 var(--font-ui);
+  text-align: center;
+}
+
+.sentence {
+  max-width: 1180px;
+  margin: 0 auto;
+  color: var(--color-navy);
+  font: 600 clamp(2.125rem, min(5.6vw, 11.5svh), 5.75rem)/1.2 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+
+.photo {
+  display: inline-block;
+  overflow: hidden;
+  width: 1.75em;
+  height: 0.84em;
+  margin-inline: 0.06em 0.22em;
+  border-radius: 99px;
+  background: #f0eafd;
+  vertical-align: -0.1em;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Room to scroll while the sentence stands still. */
+  .why {
+    height: 260vh;
+  }
+
+  .screen {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}

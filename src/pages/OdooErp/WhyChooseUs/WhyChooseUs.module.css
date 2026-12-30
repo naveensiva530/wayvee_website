@@ -1,0 +1,122 @@
+.why {
+  padding-block: 72px;
+  background: var(--color-navy);
+}
+
+.inner {
+  display: grid;
+  gap: 32px;
+}
+
+.title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.reasons {
+  display: grid;
+  column-gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reason {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-block: 16px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* The line under each reason draws itself from left to right. */
+.reason::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.25);
+  scale: 0 1;
+  transform-origin: left;
+}
+
+.seen .reason::after {
+  scale: 1;
+  transition: scale 0.7s calc(var(--index) * 0.08s) ease-out;
+}
+
+/* The tile turns over like a card and shows its icon. */
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #ffffff;
+  transform: perspective(300px) rotateY(-90deg);
+}
+
+.seen .icon {
+  transform: perspective(300px);
+  transition: transform 0.6s calc(var(--index) * 0.08s + 0.1s) cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.icon img {
+  width: 58%;
+  height: 58%;
+}
+
+@media (min-width: 700px) {
+  .reasons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .why {
+    padding-block: 112px;
+  }
+
+  .inner {
+    grid-template-columns: 1fr 2.1fr;
+    gap: 56px;
+  }
+
+  .title {
+    font-size: clamp(3.75rem, 6.4vw, 5.5rem);
+  }
+
+  .reason {
+    gap: 20px;
+    padding-block: 22px;
+    font-size: 1.25rem;
+  }
+
+  .reason:nth-child(-n + 2) {
+    padding-top: 0;
+  }
+
+  .icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seen .icon,
+  .seen .reason::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,6 @@
+/* Figtree and Inter include every weight. Poppins needs one import per weight. */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/figtree/wght-italic.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';

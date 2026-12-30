@@ -1,0 +1,145 @@
+/* No overflow: hidden here, it would stop the stage from sticking. */
+.services {
+  padding-block: 72px 56px;
+  background: var(--color-bg);
+}
+
+.label {
+  margin-bottom: 12px;
+  color: var(--color-purple);
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+.title {
+  max-width: 15em;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* On small screens the stage stays under the header and the text scrolls below it.
+   The white block hides the text that passes behind. */
+.sticky {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: calc(var(--header-height) + 12px) 12px;
+  background: var(--color-bg);
+}
+
+.stage {
+  height: 230px;
+  border-radius: 28px;
+}
+
+.service {
+  padding-block: 24px 48px;
+}
+
+.name {
+  margin: 0 0 14px;
+  font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 44ch;
+  margin-bottom: 24px;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.points {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 12px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.points svg {
+  flex: none;
+  width: 22px;
+  height: 1.4em;
+  color: var(--color-purple);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.closing {
+  max-width: 48ch;
+  margin: 26px 0 0;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+/* Too low for a fixed stage and text together, e.g. a phone on its side. */
+@media (max-width: 899px) and (max-height: 599px) {
+  .sticky {
+    position: static;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 600px) and (min-height: 900px) {
+  .stage {
+    height: 320px;
+  }
+}
+
+@media (min-width: 900px) {
+  .services {
+    padding-block: 112px 72px;
+  }
+
+  .show {
+    /* One screen for each service, but not endlessly tall on very large screens. */
+    --row: min(100svh - var(--header-height), 860px);
+    --side: min(46vw, 580px, var(--row) - 72px);
+    display: grid;
+    grid-template-columns: var(--side) 1fr;
+    gap: clamp(40px, 6vw, 88px);
+  }
+
+  .sticky {
+    top: calc((100svh + var(--header-height) - var(--row)) / 2);
+    display: grid;
+    align-content: center;
+    align-self: start;
+    height: var(--row);
+    padding: 0;
+  }
+
+  .stage {
+    height: var(--side);
+    border-radius: 44px;
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--row);
+    padding-block: 32px;
+  }
+}

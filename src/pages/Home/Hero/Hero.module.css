@@ -1,0 +1,111 @@
+/* Let the hero use the full page width. Applies only while it is on the page. */
+:global(main):has(.hero) {
+  max-width: none;
+  padding: 0;
+}
+
+/* A dark stage in the brand navy, with a purple spotlight behind the team.
+   It starts at the top of the page, underneath the floating header. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: calc(var(--header-height) + 44px);
+  background:
+    radial-gradient(
+      58% 62% at 50% 74%,
+      #b48cff 0%,
+      #8a4cf0 26%,
+      rgb(112 40 224 / 0.75) 52%,
+      transparent 100%
+    ),
+    var(--color-navy);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: #ffffff;
+  font-size: clamp(2.125rem, 8.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.line {
+  display: block;
+  animation: reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.highlight {
+  color: #cdb6ff;
+  animation-delay: 0.15s;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  animation: reveal 0.9s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.actions a {
+  padding: 14px 24px;
+}
+
+/* The bottom of the picture is only empty desk, so it is cropped a little. */
+.scene {
+  width: min(100%, 900px);
+  margin: 32px 0 -3.2%;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(45%);
+  }
+  to {
+    clip-path: inset(-10% -10% -20% -10%);
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    padding-top: calc(var(--header-height) + 24px);
+  }
+
+  .inner {
+    justify-content: space-between;
+    min-height: calc(100svh - var(--header-height) - 24px);
+  }
+
+  .title {
+    font-size: clamp(2.75rem, min(4.4vw, 8.2svh), 5.25rem);
+  }
+
+  /* As big as the space under the text allows, so the desk is in the first view. */
+  .scene {
+    width: clamp(560px, calc((82svh - 192px) / 0.6), min(70vw, 1240px));
+    margin: 0 0 -3.2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .actions {
+    animation: none;
+  }
+}

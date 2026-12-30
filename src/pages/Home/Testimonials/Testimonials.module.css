@@ -1,0 +1,282 @@
+/* Written twice to be stronger than the rules of Curtains. */
+.testimonials.testimonials {
+  --colour: var(--color-purple);
+  display: block;
+  align-content: normal;
+  background: #ffffff;
+}
+
+.screen {
+  /* All sizes of the round photos follow this one. */
+  --face: clamp(104px, min(24svh, 34vw), 190px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 3.6svh, 44px);
+  overflow: clip;
+  box-sizing: border-box;
+  height: 100vh;
+  min-height: 600px;
+  padding-block: 88px 20px;
+}
+
+.colour {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: var(--colour);
+  color: #ffffff;
+}
+
+/* The white title lies exactly on the navy one: both start at the same height. */
+.title {
+  position: absolute;
+  top: clamp(92px, 14svh, 130px);
+  right: 20px;
+  left: 20px;
+  text-align: center;
+}
+
+.title > p:first-child {
+  margin: 0 0 12px;
+  font: 600 1rem/1.5 var(--font-ui);
+}
+
+.title .heading {
+  max-width: 21em;
+  margin: 0 auto;
+  color: inherit;
+  font: 600 clamp(1.5rem, min(3vw, 5.6svh), 2.75rem)/1.16 var(--font-heading);
+  letter-spacing: -0.035em;
+}
+
+.screen > .title {
+  color: var(--color-navy);
+}
+
+.reviews {
+  position: absolute;
+  right: 0;
+  bottom: clamp(16px, 4svh, 48px);
+  left: 0;
+}
+
+.testimonials ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The cards */
+.cards {
+  --card: min(420px, 82vw);
+  position: relative;
+  height: clamp(214px, 34svh, 270px);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.cards li {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--card);
+  transform: translateX(calc(-50% + var(--place) * (100% + 28px)));
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* These jump from one end to the other, out of sight. */
+.cards li[data-end] {
+  visibility: hidden;
+}
+
+.cards figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 24px 26px;
+  border-radius: 12px;
+  background: rgb(243 238 254 / 0.8);
+  color: var(--color-navy);
+  transition: background 0.6s;
+}
+
+.cards li[data-active] figure {
+  background: #f3eefe;
+}
+
+.cards blockquote {
+  margin: 0;
+  font-size: clamp(1.0625rem, 2.7svh, 1.25rem);
+  line-height: 1.5;
+}
+
+.cards figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+
+.cards figcaption img {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-purple);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cards strong {
+  display: block;
+  font: 700 1.0625rem/1.4 var(--font-heading);
+}
+
+/* The round photos, smaller towards the ends */
+.faces {
+  position: relative;
+  height: var(--face);
+  margin-top: clamp(16px, 4svh, 44px) !important;
+}
+
+.faces li {
+  --size: 0.48;
+  --away: 1.94;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--face) * var(--size));
+  aspect-ratio: 1;
+  transform: translate(calc(-50% + var(--side) * var(--away) * var(--face)), -50%);
+  transition:
+    transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.4s;
+}
+
+.faces .far0 {
+  --size: 1;
+  --away: 0;
+}
+
+.faces .far1 {
+  --size: 0.86;
+  --away: 0.76;
+}
+
+.faces .far2 {
+  --size: 0.67;
+  --away: 1.42;
+}
+
+.faces .far4 {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.faces button {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 6px solid #f3eefe;
+  border-radius: 50%;
+  background: #f3eefe;
+  cursor: pointer;
+  transition: border-color 0.5s;
+}
+
+.faces .far0 button {
+  border-color: #b48cff;
+}
+
+.faces button:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+.faces img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: scale 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* The photo of the chosen one makes room for the name around it. */
+.faces .far0 img {
+  scale: 0.54;
+}
+
+.faces svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  animation: round 16s linear infinite;
+}
+
+.faces .far0 svg {
+  opacity: 1;
+}
+
+.faces text {
+  fill: var(--color-navy);
+  font: 700 21px var(--font-heading);
+  text-transform: uppercase;
+}
+
+@keyframes round {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Low laptop screens: more air between the title and the cards. */
+@media (min-width: 768px) and (max-height: 740px) {
+  .title {
+    top: 82px;
+  }
+
+  .cards {
+    height: 196px;
+  }
+
+  .cards figure {
+    padding-block: 20px;
+  }
+
+  .faces {
+    margin-top: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Room to scroll while the screen stands still. */
+  .testimonials.testimonials {
+    height: 230vh;
+  }
+
+  .screen {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colour {
+    display: none;
+  }
+
+  .testimonials * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+.layer {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .held {
+    position: sticky;
+    top: calc(100vh - var(--height));
+  }
+}

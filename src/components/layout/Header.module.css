@@ -1,0 +1,270 @@
+/* Three separate pieces float over the page: the logo on a white flag that
+   hangs from the top edge, the links in a glass bar, and a button.
+   With the scroll they move towards the middle and become one bar (.joined). */
+.header {
+  --glass: rgb(22 22 120 / 0.92);
+  --move: 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-height);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  padding-inline: 20px;
+  transition:
+    width var(--move),
+    padding var(--move);
+}
+
+/* The bar behind all pieces, only visible once they are joined. */
+.inner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8px 0 auto;
+  height: 64px;
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: 0 14px 34px rgb(8 10 70 / 0.3);
+  opacity: 0;
+  backdrop-filter: blur(14px);
+  transition: opacity 0.4s;
+}
+
+.inner > * {
+  pointer-events: auto;
+}
+
+.logo {
+  align-self: flex-start;
+  padding: 12px 18px 14px;
+  border-radius: 0 0 22px 22px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgb(8 10 70 / 0.28);
+  transition:
+    margin var(--move),
+    padding var(--move),
+    border-radius var(--move),
+    box-shadow var(--move);
+}
+
+.logo img {
+  width: auto;
+  height: 56px;
+  transition: height var(--move);
+}
+
+.nav {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  transition:
+    background-color 0.4s,
+    border-color 0.4s;
+}
+
+.nav a {
+  padding: 9px 20px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.nav a:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.nav a[aria-current='page'] {
+  background: #ffffff;
+  color: var(--color-purple);
+}
+
+.cta {
+  display: none;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--color-purple);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.cta:hover {
+  background: #ffffff;
+  color: var(--color-purple);
+}
+
+.nav a:focus-visible,
+.logo:focus-visible,
+.cta:focus-visible,
+.toggle:focus-visible {
+  outline: 3px solid #a98bff;
+  outline-offset: 2px;
+}
+
+.toggle {
+  display: grid;
+  place-content: center;
+  gap: 7px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 50%;
+  background: var(--glass);
+  cursor: pointer;
+}
+
+.toggle span {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  transition: transform 0.25s;
+}
+
+.toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+@media (max-width: 767px) {
+  .nav {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 20px;
+    display: none;
+    gap: 4px;
+    width: 184px;
+    padding: 8px;
+    border-radius: 26px;
+    /* More solid than the bar: it covers the headline */
+    background: rgb(20 20 112 / 0.96);
+  }
+
+  .nav.open {
+    display: grid;
+  }
+}
+
+@media (min-width: 768px) {
+  .logo {
+    padding: 14px 22px 16px;
+  }
+
+  .logo img {
+    height: 72px;
+  }
+
+  .nav {
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+/* The links sit exactly in the middle once there is room for the button. */
+@media (min-width: 1000px) {
+  .nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cta {
+    display: block;
+  }
+}
+
+/* One bar: everything is centred on its height, 8px below the top edge. */
+.joined .inner {
+  width: calc(100% - 24px);
+  padding-inline: 14px 8px;
+}
+
+.joined .inner::before {
+  opacity: 1;
+}
+
+.joined .logo {
+  margin-top: 16px;
+  padding: 4px 16px;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.joined .logo img {
+  height: 40px;
+}
+
+.joined .cta,
+.joined .toggle {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+  .joined .nav {
+    top: calc(100% + 14px);
+    right: 8px;
+  }
+}
+
+@media (min-width: 768px) {
+  .joined .inner {
+    width: min(100% - 40px, 660px);
+  }
+
+  .joined .nav {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  .joined .inner {
+    width: 920px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .inner::before,
+  .logo,
+  .logo img,
+  .nav,
+  .toggle span {
+    transition: none;
+  }
+}

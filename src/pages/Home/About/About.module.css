@@ -1,0 +1,195 @@
+.about {
+  position: relative;
+  overflow: clip;
+  background: #ffffff;
+}
+
+.intro {
+  display: grid;
+  gap: 56px;
+  padding-block: 72px;
+}
+
+.pictures {
+  position: relative;
+  padding: 0 0 22% 0;
+}
+
+.main,
+.second {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.main {
+  width: 88%;
+}
+
+.main img {
+  width: 100%;
+  height: auto;
+}
+
+.second {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  border: 8px solid #ffffff;
+}
+
+.second img {
+  width: 100%;
+  height: auto;
+}
+
+.badge {
+  position: absolute;
+  bottom: 9%;
+  left: 17%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  max-width: 190px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-navy);
+}
+
+.badge svg {
+  position: absolute;
+  inset: 0;
+  animation: turn 18s linear infinite;
+}
+
+.badge text {
+  fill: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.badge img {
+  box-sizing: border-box;
+  width: 56%;
+  padding: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.text span {
+  white-space: nowrap;
+}
+
+.text {
+  max-width: 60ch;
+  margin: 24px 0 32px;
+  color: #4d5366;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.belief {
+  margin: 0 0 40px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.belief > span {
+  display: block;
+}
+
+.lead {
+  margin-bottom: 8px;
+  color: #4d5366;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.first {
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.last {
+  font-size: clamp(1.75rem, 2.7vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.drawn {
+  position: relative;
+  display: inline-block;
+  color: var(--color-purple);
+}
+
+.drawn svg {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  stroke: var(--color-purple);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.drawn path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.seen .drawn path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+@media (min-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    padding-block: 112px;
+  }
+
+  .pictures {
+    align-self: center;
+  }
+
+  /* The label starts level with the photos and the button ends level with them. */
+  .content {
+    --title-size: min(3.7vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .text,
+  .belief {
+    margin-block: 20px;
+  }
+
+  .text {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge svg {
+    animation: none;
+  }
+
+  .seen .drawn path {
+    transition: none;
+  }
+}

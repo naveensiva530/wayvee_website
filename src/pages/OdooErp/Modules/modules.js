@@ -1,0 +1,55 @@
+const icons = import.meta.glob('@/assets/icons/odoo/*.svg', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
+/* Name shown on the page, then the technical Odoo module name, which is also the icon file.
+   Small screens only show the first 24, so the main modules come first. */
+const MODULES_LIST = [
+  ['CRM', 'crm'],
+  ['Sales', 'sale_management'],
+  ['Purchase', 'purchase'],
+  ['Inventory', 'stock'],
+  ['Manufacturing', 'mrp'],
+  ['Accounting', 'account_accountant'],
+  ['HR', 'hr'],
+  ['Payroll', 'hr_payroll'],
+  ['Website', 'website'],
+  ['eCommerce', 'website_sale'],
+  ['Point of Sale', 'point_of_sale'],
+  ['Project', 'project'],
+  ['Invoicing', 'account'],
+  ['Helpdesk', 'helpdesk'],
+  ['Timesheets', 'timesheet_grid'],
+  ['Expenses', 'hr_expense'],
+  ['Time Off', 'hr_holidays'],
+  ['Recruitment', 'hr_recruitment'],
+  ['Attendances', 'hr_attendance'],
+  ['Documents', 'documents'],
+  ['Sign', 'sign'],
+  ['Subscriptions', 'sale_subscription'],
+  ['Rental', 'sale_renting'],
+  ['Field Service', 'industry_fsm'],
+  ['Planning', 'planning'],
+  ['Email Marketing', 'mass_mailing'],
+  ['SMS Marketing', 'mass_mailing_sms'],
+  ['Social Marketing', 'social'],
+  ['Events', 'event'],
+  ['Surveys', 'survey'],
+  ['Quality', 'quality_control'],
+  ['Maintenance', 'maintenance'],
+  ['PLM', 'mrp_plm'],
+  ['Barcode', 'stock_barcode'],
+  ['Repairs', 'repair'],
+  ['Fleet', 'fleet'],
+  ['Restaurant', 'pos_restaurant'],
+  ['Calendar', 'calendar'],
+  ['Appointments', 'appointment'],
+  ['Studio', 'web_studio'],
+]
+
+export const MODULES = MODULES_LIST.map(([name, file]) => ({
+  name,
+  icon: icons[`/src/assets/icons/odoo/${file}.svg`],
+}))
