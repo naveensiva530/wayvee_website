@@ -1,66 +1,109 @@
-import { useRef } from 'react'
-import useSeen from '@/hooks/useSeen'
-import Laptop from './Laptop'
-import { VALUES } from './values'
+import { useEffect, useRef, useState } from 'react'
+import team from '@/assets/images/odoo/team.webp'
+import SectionTitle from '@/components/ui/SectionTitle'
+import { odooIcon } from '../icons'
+import { COUNTRIES } from './countries'
+import Globe from './Globe'
 import styles from './Value.module.css'
 
-/* From the middle of each of the four points to the edge of the laptop. */
-const LINES = [
-  'M0 50C60 50 40 170 100 170',
-  'M0 150C60 150 40 190 100 190',
-  'M0 250C60 250 40 210 100 210',
-  'M0 350C60 350 40 230 100 230',
+const SECONDS = 3
+const LEFT = COUNTRIES.length / 2
+
+const BENEFITS = [
+  ['Centralized operations', 'documents'],
+  ['Improved efficiency & productivity', 'project'],
+  ['Real-time insights & reporting', 'spreadsheet_dashboard'],
+  ['Automated workflows', 'web_studio'],
+  ['Better decision making', 'ai_app'],
+  ['Reduced costs & errors', 'account_accountant'],
+  ['Scalable for future growth', 'sale_management'],
+  ['Enhanced customer satisfaction', 'helpdesk'],
 ]
 
-function Lines({ side }) {
-  return (
-    <svg
-      className={`${styles.lines} ${styles[side]}`}
-      viewBox="0 0 100 400"
-      preserveAspectRatio="none"
-      fill="none"
-      aria-hidden="true"
-    >
-      <g transform={side === 'right' ? 'matrix(-1 0 0 1 100 0)' : undefined}>
-        {LINES.map((d) => (
-          <path key={d} d={d} vectorEffect="non-scaling-stroke" />
-        ))}
-      </g>
-    </svg>
-  )
-}
-
+/* The globe goes from country to country by itself until the visitor points at one. */
 export default function Value() {
-  const sceneRef = useRef(null)
-  const seen = useSeen(sceneRef, 0.3)
+  const worldRef = useRef(null)
+  const [active, setActive] = useState(0)
+  const [seen, setSeen] = useState(false)
+  const [resting, setResting] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => setSeen(entries.at(-1).isIntersecting))
+    observer.observe(worldRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!seen || resting || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = setTimeout(() => setActive((active + 1) % COUNTRIES.length), SECONDS * 1000)
+    return () => clearTimeout(timer)
+  }, [active, seen, resting])
+
+  const list = (from, to) => (
+    <ul>
+      {COUNTRIES.slice(from, to).map(({ name, city, flag }, offset) => {
+        const index = from + offset
+        return (
+          <li key={name}>
+            <button
+              type="button"
+              aria-pressed={index === active}
+              onPointerEnter={(event) => event.pointerType === 'mouse' && setActive(index)}
+              onFocus={() => setActive(index)}
+              onClick={() => setActive(index)}
+            >
+              <img src={flag} alt="" width="42" height="28" />
+              <span>
+                <strong>{name}</strong>
+                {city}
+              </span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
 
   return (
-    <section className={styles.value} aria-labelledby="value-title">
-      <div className="page-container">
-        <h2 id="value-title" className={styles.title}>
-          Value We Deliver
-        </h2>
-
-        <div ref={sceneRef} className={`${styles.scene} ${seen ? styles.seen : ''}`}>
-          <div className={styles.laptop}>
-            <Laptop open={seen} />
+    <>
+      <section className={styles.value} aria-labelledby="value-title">
+        <div className="page-container">
+          <SectionTitle id="value-title" label="Around the world" first="Value we" second="deliver" centred onDark />
+          <p className={styles.intro} data-fade="up">
+            We implement, customize and support Odoo ERP for businesses in {COUNTRIES.length} countries, across time
+            zones, currencies and local requirements.
+          </p>
+          <div
+            ref={worldRef}
+            className={styles.world}
+            onPointerEnter={(event) => event.pointerType === 'mouse' && setResting(true)}
+            onPointerLeave={() => setResting(false)}
+            onFocus={() => setResting(true)}
+            onBlur={() => setResting(false)}
+          >
+            <Globe country={COUNTRIES[active]} />
+            {list(0, LEFT)}
+            {list(LEFT)}
           </div>
-          <Lines side="left" />
-          <Lines side="right" />
-          <ul className={styles.points}>
-            {VALUES.map(({ text, icon }, index) => (
-              <li
-                key={text}
-                className={styles.point}
-                style={{ '--row': (index % 4) + 1, '--column': index < 4 ? 1 : 5 }}
-              >
-                <img src={icon} alt="" />
-                <span>{text}</span>
+        </div>
+      </section>
+      <section className={styles.benefits} aria-label="What you gain">
+        <div className="page-container">
+          <div className={styles.photo} data-open="sides">
+            <img src={team} alt="Four colleagues looking at a plan together" />
+          </div>
+          <ul>
+            {BENEFITS.map(([name, icon], index) => (
+              <li key={name}>
+                <span data-pop data-end="bottom 12%" data-delay={(index % 4) * 0.3}>
+                  <img src={odooIcon(icon)} alt="" width="50" height="50" />
+                </span>
+                <h3 data-fade="up">{name}</h3>
               </li>
             ))}
           </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

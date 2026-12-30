@@ -1,0 +1,107 @@
+/* Full page width, only while this page is open. */
+:global(main):has(.hero) {
+  max-width: none;
+  padding: 0;
+}
+
+/* The stage of the home page: navy with a purple light. Starts underneath the header. */
+.hero {
+  overflow: clip;
+  margin-top: calc(var(--header-height) * -1);
+  padding-block: calc(var(--header-height) + clamp(28px, 6vh, 64px)) clamp(40px, 7vh, 72px);
+  background:
+    radial-gradient(52% 70% at 76% 62%, #8a4cf0 0%, rgb(112 40 224 / 0.75) 45%, transparent 100%), var(--color-navy);
+  color: #ffffff;
+}
+
+.inner {
+  display: grid;
+  gap: 48px;
+}
+
+.words h1 {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: clamp(2.125rem, 3.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.words em {
+  display: block;
+  color: #cdb6ff;
+  font-weight: 500;
+}
+
+.text {
+  max-width: 34em;
+  margin: 0 0 18px;
+  color: #dcd6f5;
+  font-size: 1.125rem;
+}
+
+.text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.words ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.words li {
+  display: flex;
+  gap: 12px;
+}
+
+.words li svg {
+  flex: none;
+  width: 20px;
+  height: 1.4em;
+  color: #b48cff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+}
+
+.call {
+  padding: 13px 24px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 99px;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.call:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.call:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1000px) {
+  .inner {
+    grid-template-columns: 1fr 500px;
+    gap: 56px;
+    align-items: center;
+  }
+}

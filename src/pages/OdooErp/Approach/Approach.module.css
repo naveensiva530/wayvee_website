@@ -1,204 +1,129 @@
 .approach {
-  overflow: hidden;
-  padding-top: 72px;
-  background: #f1ebff;
+  overflow: clip;
+  padding-block: 88px;
+  background: var(--color-purple);
+  color: #ffffff;
 }
 
-.title {
-  max-width: 10em;
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+.approach h2 em {
+  color: #dccbff;
 }
 
-/* first / rise: height of the first step, and how much higher each next one is.
-   depth: how far the stairs go back. */
-.stairs {
-  --first: 84px;
-  --rise: 46px;
-  --depth: 12px;
-  --icon: 46px;
+.way {
+  position: relative;
+  margin-top: 48px;
+}
+
+.way > svg {
+  display: none;
+}
+
+.way ol {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  align-items: end;
-  height: calc(var(--first) + var(--rise) * 4 + var(--depth) + var(--icon) + 24px);
+  gap: 32px;
   margin: 0;
-  padding: 0 0 0 var(--depth);
+  padding: 0;
   list-style: none;
 }
 
-/* Earlier steps stand in front of the side of the next one. */
-.step {
-  --color: color-mix(in oklab, var(--color-purple) calc(var(--index) * 25%), var(--color-navy));
-  position: relative;
-  z-index: calc(5 - var(--index));
-  height: calc(var(--first) + var(--rise) * var(--index));
-  translate: 0 calc(100% + var(--depth) + var(--icon) + 24px);
-}
-
-/* The blocks go on below the ground, so no gap shows while they rise. */
-.front {
-  position: absolute;
-  inset: 0 0 -60px;
-  padding-top: 14px;
-  background: var(--color);
-  color: #ffffff;
-  font-family: var(--font-heading);
-  font-size: clamp(0.75rem, 3.7vw, 1.125rem);
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.number {
-  display: block;
-  margin-bottom: 2px;
-  color: #d3bfff;
-}
-
-/* The top and the left side of the block, slanted so they go back in depth. */
-.step::before,
-.step::after {
-  content: '';
-  position: absolute;
-}
-
-.step::before {
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  height: var(--depth);
-  background: color-mix(in oklab, var(--color), #ffffff 45%);
-  transform: skewX(45deg);
-  transform-origin: bottom;
-}
-
-.step::after {
-  top: 0;
-  right: 100%;
-  bottom: -60px;
-  width: var(--depth);
-  background: color-mix(in oklab, var(--color), #000000 28%);
-  transform: skewY(45deg);
-  transform-origin: right;
+.way li {
+  display: flex;
+  gap: 20px;
+  align-items: center;
 }
 
 .icon {
-  position: absolute;
-  z-index: 1;
-  bottom: calc(100% + var(--depth) * 0.45);
-  left: calc(50% - var(--depth) * 0.45);
+  position: relative;
   display: grid;
+  flex: none;
   place-items: center;
-  width: var(--icon);
-  height: var(--icon);
-  margin-left: calc(var(--icon) / -2);
-  border-radius: 28%;
+  width: 92px;
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: #ffffff;
 }
 
 .icon img {
-  width: 58%;
-  height: 58%;
+  width: 46px;
+  height: auto;
 }
 
-.seen .step {
-  translate: 0 0;
-  animation: rise 0.7s calc(var(--index) * 0.16s) cubic-bezier(0.25, 1.2, 0.4, 1) backwards;
+.words p {
+  margin: 0;
+  color: #eae0ff;
+  line-height: 1.5;
 }
 
-/* The icons land last, then hop one after another, up the stairs. */
-.seen .icon {
-  animation:
-    land 0.5s calc(var(--index) * 0.16s + 0.4s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards,
-    hop 5s calc(var(--index) * 0.22s + 2.2s) infinite;
+.words .step {
+  color: #ffffff;
+  font: 500 0.9375rem/1.5 var(--font-ui);
 }
 
-@keyframes rise {
-  from {
-    translate: 0 calc(100% + var(--depth) + var(--icon) + 24px);
-  }
+.words h3 {
+  margin: 2px 0 4px;
+  color: #ffffff;
+  font-size: clamp(1.625rem, 2.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
-@keyframes land {
-  from {
-    scale: 0;
-  }
+.action {
+  margin-top: 56px;
+  text-align: center;
 }
 
-@keyframes hop {
-  0%,
-  12%,
-  100% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
-  }
-  6% {
-    transform: translateY(-26%);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
-  }
-}
-
-@media (min-width: 768px) {
-  .approach {
-    padding-top: 104px;
+@media (min-width: 900px) {
+  .way > svg {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    display: block;
+    width: 80%;
+    height: 4px;
+    margin-top: -2px;
+    fill: none;
+    stroke: #dccbff;
+    stroke-width: 2;
   }
 
-  /* The title uses the free space above the low steps. */
-  .scene {
+  .way path {
+    stroke-dasharray: 1;
+  }
+
+  .way ol {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  /* Words, icon, words: the icon always stands on the line. */
+  .way li {
     display: grid;
+    grid-template-rows: 150px 104px 150px;
+    gap: 0;
+    justify-items: center;
+    text-align: center;
   }
 
-  .title,
-  .stairs {
-    grid-area: 1 / 1;
+  .icon {
+    grid-row: 2;
+    width: 104px;
   }
 
-  .title {
+  .words {
+    grid-row: 3;
     align-self: start;
+    max-width: 200px;
+    padding-top: 18px;
   }
 
-  .stairs {
-    --first: 130px;
-    --rise: 62px;
-    --depth: 26px;
-    --icon: 76px;
+  .way li:nth-child(even) .words {
+    grid-row: 1;
+    align-self: end;
+    padding: 0 0 18px;
   }
 
-  .front {
-    padding: 22px 0 0 22px;
-    font-size: clamp(1.375rem, 2.5vw, 2rem);
-    letter-spacing: -0.02em;
-    text-align: left;
-  }
-
-  .number {
-    font-size: 0.6em;
-    letter-spacing: 0;
-  }
-}
-
-@media (min-width: 1100px) {
-  .stairs {
-    --first: 150px;
-    --rise: 82px;
-    --depth: 40px;
-    --icon: 104px;
-  }
-
-  .front {
-    padding: 28px 0 0 30px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .step {
-    translate: none;
-  }
-
-  .seen :is(.step, .icon) {
-    animation: none;
+  .action {
+    margin-top: 32px;
   }
 }

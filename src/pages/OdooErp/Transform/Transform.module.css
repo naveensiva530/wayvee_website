@@ -1,0 +1,20 @@
+.transform {
+  --title-size: clamp(2.25rem, 6vw, 5rem);
+  overflow: clip;
+  padding-block: 72px 96px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.text {
+  max-width: 34em;
+  margin: 24px auto 32px;
+  color: #4a5063;
+  font-size: 1.1875rem;
+}
+
+.note {
+  margin: 20px 0 0;
+  color: var(--color-navy);
+  font-weight: 500;
+}

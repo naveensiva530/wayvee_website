@@ -6,19 +6,17 @@ import styles from './Testimonials.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const COUNT = TESTIMONIALS.length
-/* Every review has two places in the row, so that the row never ends. */
-const SLOTS = [...TESTIMONIALS, ...TESTIMONIALS]
-const HALF = SLOTS.length / 2
+/* Every review has several places in the row, so that the row never ends. */
+const PLACES = 8
 const SECONDS = 4
 
-function Title({ hidden }) {
+function Title({ text, hidden }) {
   const Heading = hidden ? 'p' : 'h2'
   return (
     <div className={styles.title} aria-hidden={hidden || undefined}>
       <p>What clients say about us</p>
       <Heading id={hidden ? undefined : 'testimonials-title'} className={styles.heading}>
-        We are proud of the businesses we work with. Hear from them how it went.
+        {text}
       </Heading>
     </div>
   )
@@ -26,7 +24,13 @@ function Title({ hidden }) {
 
 /* The section starts in full colour. While it stands still, the colour shrinks into a circle and
    leaves white. Cards move by themselves; the round photos below choose one. */
-export default function Testimonials() {
+export default function Testimonials({
+  items = TESTIMONIALS,
+  title = 'We are proud of the businesses we work with. Hear from them how it went.',
+}) {
+  const count = items.length
+  const all = Array.from({ length: Math.ceil(PLACES / count) }, () => items).flat()
+  const half = Math.floor(all.length / 2)
   const sectionRef = useRef(null)
   const colourRef = useRef(null)
   const swipeRef = useRef(0)
@@ -69,17 +73,17 @@ export default function Testimonials() {
   }, [seen, resting, turn])
 
   const placeOf = (slot) => {
-    const steps = (((slot - turn + HALF) % SLOTS.length) + SLOTS.length) % SLOTS.length
-    return steps - HALF
+    const steps = (((slot - turn + half) % all.length) + all.length) % all.length
+    return steps - half
   }
-  const slots = SLOTS.map((item, slot) => ({ ...item, slot, place: placeOf(slot) }))
+  const slots = all.map((item, slot) => ({ ...item, slot, place: placeOf(slot) }))
 
   return (
     <section ref={sectionRef} className={styles.testimonials} aria-labelledby="testimonials-title">
       <div className={styles.screen}>
-        <Title />
+        <Title text={title} />
         <div ref={colourRef} className={styles.colour} aria-hidden="true">
-          <Title hidden />
+          <Title text={title} hidden />
         </div>
         <div
           className={styles.reviews}
@@ -100,7 +104,7 @@ export default function Testimonials() {
               <li
                 key={slot}
                 style={{ '--place': place }}
-                data-end={Math.abs(place) >= HALF - 1 || undefined}
+                data-end={Math.abs(place) >= half - 1 || undefined}
                 data-active={place === 0 || undefined}
                 aria-hidden={place !== 0 || undefined}
               >
@@ -122,13 +126,13 @@ export default function Testimonials() {
               <li
                 key={slot}
                 className={styles[`far${Math.abs(place)}`]}
-                style={{ '--side': Math.sign(place), zIndex: HALF - Math.abs(place) }}
+                style={{ '--side': Math.sign(place), zIndex: half - Math.abs(place) }}
               >
                 <button
                   type="button"
-                  aria-label={`Review ${(slot % COUNT) + 1}, ${service}`}
+                  aria-label={`Review ${(slot % count) + 1}, ${service}`}
                   aria-current={place === 0 || undefined}
-                  tabIndex={place >= 0 && place < COUNT ? 0 : -1}
+                  tabIndex={place >= 0 && place < count ? 0 : -1}
                   aria-hidden={place < 0 || undefined}
                   onClick={() => setTurn(turn + place)}
                 >

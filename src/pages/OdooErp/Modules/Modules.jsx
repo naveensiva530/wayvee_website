@@ -1,40 +1,55 @@
-import { useRef } from 'react'
-import ButtonLink from '@/components/ui/ButtonLink'
-import { PATHS } from '@/constants/navigation'
-import useSeen from '@/hooks/useSeen'
-import { MODULES } from './modules'
+import PillLink from '@/components/ui/PillLink'
+import SectionTitle from '@/components/ui/SectionTitle'
+import { CONSULTATION } from '@/constants/navigation'
+import { odooIcon } from '../icons'
 import styles from './Modules.module.css'
 
-export default function Modules() {
-  const gridRef = useRef(null)
-  const seen = useSeen(gridRef, 0.15)
+/* Name on the page, technical name of the Odoo module */
+const MODULES = [
+  ['Accounting', 'account_accountant'],
+  ['Knowledge', 'knowledge'],
+  ['Sign', 'sign'],
+  ['CRM', 'crm'],
+  ['Studio', 'web_studio'],
+  ['Subscriptions', 'sale_subscription'],
+  ['AI', 'ai_app'],
+  ['Point of Sale', 'point_of_sale'],
+  ['Discuss', 'mail'],
+  ['Documents', 'documents'],
+  ['Project', 'project'],
+  ['Timesheets', 'timesheet_grid'],
+  ['Invoicing', 'account'],
+  ['Planning', 'planning'],
+  ['Helpdesk', 'helpdesk'],
+  ['eCommerce', 'website_sale'],
+  ['Website', 'website'],
+  ['Email Marketing', 'mass_mailing'],
+  ['Purchase', 'purchase'],
+  ['Inventory', 'stock'],
+  ['Manufacturing', 'mrp'],
+  ['Sales', 'sale_management'],
+  ['HR', 'hr'],
+  ['Dashboard', 'spreadsheet_dashboard'],
+]
 
+export default function Modules() {
   return (
     <section className={styles.modules} aria-labelledby="modules-title">
       <div className="page-container">
-        <p className={styles.label}>Odoo Modules</p>
-        <h2 id="modules-title" className={styles.title}>
-          <span>One Platform.</span> <span className={styles.endless}>Endless Possibilities.</span>
-        </h2>
-
-        <ul ref={gridRef} className={`${styles.grid} ${seen ? styles.seen : ''}`}>
-          {MODULES.map(({ name, icon }, index) => (
-            <li key={name} className={styles.module} style={{ '--index': index % 20 }}>
-              <span className={styles.icon}>
-                <img src={icon} alt="" />
+        <SectionTitle id="modules-title" label="Odoo modules" first="Odoo ERP modules" second="we implement" centred />
+        <ul className={styles.grid}>
+          {MODULES.map(([name, icon], index) => (
+            <li key={name}>
+              <span data-pop data-end="bottom 12%" data-delay={(index % 6) * 0.25}>
+                <img src={odooIcon(icon)} alt="" width="50" height="50" />
               </span>
               {name}
             </li>
           ))}
         </ul>
-
-        <div className={styles.more}>
-          <p className={styles.count}>
-            <strong>100+</strong> modules to grow with your business
-          </p>
-          <ButtonLink to={PATHS.products} variant="light">
-            View All Modules
-          </ButtonLink>
+        <div className={styles.more} data-fade="up">
+          <p>Need another app?</p>
+          <PillLink to={CONSULTATION}>Ask us</PillLink>
         </div>
       </div>
     </section>

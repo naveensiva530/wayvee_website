@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import logo from '@/assets/logo/wayvee-logo.png'
-import { CONTACT } from '@/constants/contact'
+import { CONTACT, PHONE_DIGITS } from '@/constants/contact'
 import { NAV_LINKS, PATHS } from '@/constants/navigation'
 import { SERVICES } from '@/constants/services'
 import FooterTitle from './FooterTitle'
@@ -31,7 +31,7 @@ export default function Footer() {
               </Link>
               <div className={styles.contact}>
                 <h2>Contact us</h2>
-                {CONTACT.phone && <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>}
+                {CONTACT.phone && <a href={`tel:+${PHONE_DIGITS}`}>{CONTACT.phone}</a>}
                 {CONTACT.email ? (
                   <a href={`mailto:${CONTACT.email}`} className={styles.large}>
                     {CONTACT.email}

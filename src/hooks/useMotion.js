@@ -18,7 +18,7 @@ const delayOf = (el) => Number(el.dataset.delay ?? 0) * 0.2
    data-open="sides"     a picture opens from its centre to the sides, "middle" up and down;
                          the element inside it zooms out at the same time;
                          data-start changes the place where it begins
-   data-pop              grows from nothing
+   data-pop              grows from nothing; data-end changes the place where it closes
                          both close again when they leave the screen, and open on return
    data-drift="left"     moves sideways from that side while scrolling, or "right"
    data-spin             turns while scrolling; [data-still] inside stays upright
@@ -51,11 +51,11 @@ export default function useMotion(ref) {
 
         /* Plays while the trigger is on screen and runs backwards, a little faster, when it leaves
            at the top or at the bottom. */
-        const whileSeen = (animation, trigger, start) =>
+        const whileSeen = (animation, trigger, start, end = 'bottom 35%') =>
           ScrollTrigger.create({
             trigger,
             start,
-            end: 'bottom 35%',
+            end,
             onToggle: ({ isActive }) =>
               isActive ? animation.timeScale(1).play() : animation.timeScale(1.4).reverse(),
           })
@@ -103,7 +103,7 @@ export default function useMotion(ref) {
           const growing = gsap
             .timeline({ paused: true })
             .from(el, { scale: 0, duration: 0.3, ease: 'back.out(1.4)' }, delayOf(el))
-          whileSeen(growing, el.parentElement, 'top 80%')
+          whileSeen(growing, el.parentElement, 'top 80%', el.dataset.end)
         })
 
         each('drift', (el, side) => {

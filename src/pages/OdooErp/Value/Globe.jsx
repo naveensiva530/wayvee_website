@@ -1,0 +1,66 @@
+import { useEffect, useRef, useState } from 'react'
+import earth from '@/assets/images/odoo/earth.webp'
+import { COUNTRIES } from './countries'
+import styles from './Value.module.css'
+
+/* Moves the flat map, four circles wide and two high, so that the country stands in the middle. */
+const mapPlace = ({ lat, lon }) => {
+  const across = (lon + 180) / 360
+  const down = (90 - lat) / 180
+  return `${((4 * across - 0.5) / 3) * 100}% ${(2 * down - 0.5) * 100}%`
+}
+
+/* The 3D code is only loaded when the section is near. Until then, and where 3D does not work,
+   a flat map stands in the same place, so the height of the page never changes. */
+export default function Globe({ country }) {
+  const canvasRef = useRef(null)
+  const [globe, setGlobe] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    let created = null
+    const load = async () => {
+      try {
+        const { createGlobe } = await import('./globeScene')
+        if (cancelled) return
+        created = await createGlobe(canvasRef.current, COUNTRIES)
+        if (cancelled) created.dispose()
+        else setGlobe(created)
+      } catch {
+        /* No 3D here: the flat map stays. */
+      }
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        load()
+      },
+      { rootMargin: '900px 0px' },
+    )
+    observer.observe(canvasRef.current)
+    return () => {
+      cancelled = true
+      observer.disconnect()
+      created?.dispose()
+    }
+  }, [])
+
+  useEffect(() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    globe?.show(country, still ? 0 : 1.1)
+  }, [globe, country])
+
+  return (
+    <div className={styles.globe} aria-hidden="true">
+      {!globe && (
+        <div
+          className={styles.map}
+          style={{ backgroundImage: `url(${earth})`, backgroundPosition: mapPlace(country) }}
+        />
+      )}
+      <canvas ref={canvasRef} />
+      <span className={styles.pin} />
+    </div>
+  )
+}
