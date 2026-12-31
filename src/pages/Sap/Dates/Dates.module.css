@@ -1,0 +1,86 @@
+.dates {
+  overflow: clip;
+  padding-block: 96px;
+  background: var(--color-navy);
+  color: #ffffff;
+}
+
+.dates h2 {
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 36em;
+  margin: 20px auto 48px;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 1.125rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.versions {
+  display: grid;
+  gap: 12px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A small photo beside the words. */
+.versions li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  column-gap: 18px;
+  padding: 18px;
+  border-radius: 24px;
+}
+
+.versions .counted {
+  background: #ffffff;
+  color: var(--color-navy);
+}
+
+.photo {
+  grid-row: 1 / 3;
+  overflow: hidden;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.versions h3 {
+  margin: 0 0 6px;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.versions p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.8);
+  line-height: 1.5;
+}
+
+.versions .counted p {
+  color: #4a5063;
+}
+
+.action {
+  margin-top: 44px;
+  text-align: center;
+}
+
+@media (min-width: 1000px) {
+  .versions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

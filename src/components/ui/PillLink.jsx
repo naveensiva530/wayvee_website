@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import styles from './PillLink.module.css'
 
-/* A round button with a second, separate circle for the arrow. */
+/* A round button with a second, separate circle for the arrow, which moves to the front on hover. */
 export default function PillLink({ to, light, children }) {
   return (
     <Link to={to} className={`${styles.link} ${light ? styles.light : ''}`}>

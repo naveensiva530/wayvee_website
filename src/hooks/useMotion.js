@@ -25,7 +25,7 @@ const delayOf = (el) => Number(el.dataset.delay ?? 0) * 0.2
    data-parallax         the picture inside moves slower than the page
    data-grow             opens from left to right
    data-draw             a line (with pathLength 1) draws itself while scrolling, "play" by itself once in view
-   data-leave="fade"     sinks and fades while its section leaves at the top, "near" comes closer
+   data-leave="fade"     rises and fades while its section leaves at the top, "near" comes closer
    data-lag              a column that moves against the ones beside it, only where columns are side by side
    data-count            the number inside counts up
    Sections in [data-under] stand still: they are uncovered by the one above, see Curtains.
@@ -34,14 +34,21 @@ export default function useMotion(ref) {
   useEffect(() => {
     const root = ref.current
     const media = gsap.matchMedia()
+    let stopPreparing = () => {}
 
     media.add(
       '(prefers-reduced-motion: no-preference)',
-      () => {
-        const each = (name, run) =>
-          root.querySelectorAll(`[data-${name}]`).forEach((el) => {
+      (context) => {
+        /* The part of the page that is being prepared, see "prepare" below. */
+        let part = root
+        const each = (name, run) => {
+          const wanted = `[data-${name}]`
+          const found = [...part.querySelectorAll(wanted)]
+          if (part.matches(wanted)) found.unshift(part)
+          found.forEach((el) => {
             if (!el.closest('[data-under]')) run(el, el.dataset[name])
           })
+        }
         const scrub = (trigger, start = 'top bottom', end = 'bottom top') => ({
           trigger,
           start,
@@ -60,130 +67,170 @@ export default function useMotion(ref) {
               isActive ? animation.timeScale(1).play() : animation.timeScale(1.4).reverse(),
           })
 
+        /* Taking a title apart is slow, so it waits, unseen, until its turn has come. */
         const splits = []
-        each('chars', (el) => {
+        const slideIn = (el) => {
           const split = new SplitText(el, { type: 'words,chars' })
           splits.push(split)
-          gsap.from(split.chars, {
-            x: 50,
-            opacity: 0,
-            duration: 0.25,
-            stagger: 0.007,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 90%' },
+          gsap.set(el, { clearProps: 'opacity' })
+          gsap.from(split.chars, { x: 50, opacity: 0, duration: 0.25, stagger: 0.007, ease: 'power2.out' })
+        }
+
+        const moveAll = () => {
+          each('chars', (el) => {
+            gsap.set(el, { opacity: 0 })
+            ScrollTrigger.create({
+              trigger: el,
+              start: 'top 90%',
+              once: true,
+              onEnter: () => context.add(() => slideIn(el)),
+            })
           })
-        })
 
-        each('fade', (el, side) => {
-          gsap.from(el, {
-            ...SIDES[side],
-            opacity: 0,
-            duration: 0.3,
-            delay: delayOf(el),
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 95%' },
+          each('fade', (el, side) => {
+            gsap.from(el, {
+              ...SIDES[side],
+              opacity: 0,
+              duration: 0.3,
+              delay: delayOf(el),
+              ease: 'power2.out',
+              scrollTrigger: { trigger: el, start: 'top 95%' },
+            })
           })
-        })
 
-        each('open', (el, way) => {
-          const delay = delayOf(el)
-          const opening = gsap
-            .timeline({ paused: true, defaults: { duration: 0.45, ease: 'power2.out' } })
-            .fromTo(
-              el,
-              { clipPath: CLOSED[way] },
-              { clipPath: 'inset(0% 0% 0% 0% round 24px)', clearProps: 'clipPath' },
-              delay,
-            )
-            .from(el.firstElementChild, { scale: 1.3, duration: 0.55, ease: 'power2.out' }, delay)
-          whileSeen(opening, el, el.dataset.start ?? 'top 80%')
-        })
-
-        each('pop', (el) => {
-          const growing = gsap
-            .timeline({ paused: true })
-            .from(el, { scale: 0, duration: 0.3, ease: 'back.out(1.4)' }, delayOf(el))
-          whileSeen(growing, el.parentElement, 'top 80%', el.dataset.end)
-        })
-
-        each('drift', (el, side) => {
-          const from = side === 'left' ? -12 : 12
-          gsap.fromTo(
-            el,
-            { xPercent: from },
-            { xPercent: -from / 3, ease: 'none', scrollTrigger: scrub(el.parentElement) },
-          )
-        })
-
-        each('spin', (el) => {
-          const turn = { ease: 'none', scrollTrigger: scrub(el.parentElement) }
-          gsap.fromTo(el, { rotate: 0 }, { rotate: 180, ...turn })
-          const still = el.querySelector('[data-still]')
-          if (still) gsap.fromTo(still, { rotate: 0 }, { rotate: -180, ...turn })
-        })
-
-        each('parallax', (el) => {
-          gsap.fromTo(
-            el.querySelector('img'),
-            { yPercent: -8, scale: 1.18 },
-            { yPercent: 8, scale: 1.18, ease: 'none', scrollTrigger: scrub(el) },
-          )
-        })
-
-        each('grow', (el) => {
-          gsap.from(el, {
-            clipPath: 'inset(0 100% 0 0 round 16px)',
-            duration: 1,
-            delay: delayOf(el),
-            ease: 'power3.out',
-            clearProps: 'clipPath',
-            scrollTrigger: { trigger: el.parentElement, start: 'top 80%' },
+          each('open', (el, way) => {
+            const delay = delayOf(el)
+            const opening = gsap
+              .timeline({ paused: true, defaults: { duration: 0.45, ease: 'power2.out' } })
+              .fromTo(
+                el,
+                { clipPath: CLOSED[way] },
+                { clipPath: 'inset(0% 0% 0% 0% round 24px)', clearProps: 'clipPath' },
+                delay,
+              )
+              .from(el.firstElementChild, { scale: 1.3, duration: 0.55, ease: 'power2.out' }, delay)
+            whileSeen(opening, el, el.dataset.start ?? 'top 80%')
           })
-        })
 
-        each('draw', (el) => {
-          /* "play" draws by itself once in view, and hides the dots of round line ends until then. */
-          if (el.dataset.draw === 'play') {
-            const delay = 0.1 + delayOf(el)
-            const drawing = gsap
+          each('pop', (el) => {
+            const growing = gsap
               .timeline({ paused: true })
-              .from(el, { strokeDashoffset: 1, duration: 0.45, ease: 'power2.inOut' }, delay)
-              .from(el, { opacity: 0, duration: 0.1 }, delay + 0.1)
-            whileSeen(drawing, el.parentElement, 'top 92%')
-            return
+              .from(el, { scale: 0, duration: 0.3, ease: 'back.out(1.4)' }, delayOf(el))
+            whileSeen(growing, el.parentElement, 'top 80%', el.dataset.end)
+          })
+
+          each('drift', (el, side) => {
+            const from = side === 'left' ? -12 : 12
+            gsap.fromTo(
+              el,
+              { xPercent: from },
+              { xPercent: -from / 3, ease: 'none', scrollTrigger: scrub(el.parentElement) },
+            )
+          })
+
+          each('spin', (el) => {
+            const turn = { ease: 'none', scrollTrigger: scrub(el.parentElement) }
+            gsap.fromTo(el, { rotate: 0 }, { rotate: 180, ...turn })
+            const still = el.querySelector('[data-still]')
+            if (still) gsap.fromTo(still, { rotate: 0 }, { rotate: -180, ...turn })
+          })
+
+          each('parallax', (el) => {
+            gsap.fromTo(
+              el.querySelector('img'),
+              { yPercent: -8, scale: 1.18 },
+              { yPercent: 8, scale: 1.18, ease: 'none', scrollTrigger: scrub(el) },
+            )
+          })
+
+          each('grow', (el) => {
+            gsap.from(el, {
+              clipPath: 'inset(0 100% 0 0 round 16px)',
+              duration: 1,
+              delay: delayOf(el),
+              ease: 'power3.out',
+              clearProps: 'clipPath',
+              scrollTrigger: { trigger: el.parentElement, start: 'top 80%' },
+            })
+          })
+
+          each('draw', (el) => {
+            /* "play" draws by itself once in view, and hides the dots of round line ends until then. */
+            if (el.dataset.draw === 'play') {
+              const delay = 0.1 + delayOf(el)
+              const drawing = gsap
+                .timeline({ paused: true })
+                .from(el, { strokeDashoffset: 1, duration: 0.45, ease: 'power2.inOut' }, delay)
+                .from(el, { opacity: 0, duration: 0.1 }, delay + 0.1)
+              whileSeen(drawing, el.parentElement, 'top 92%')
+              return
+            }
+            gsap.from(el, {
+              strokeDashoffset: 1,
+              ease: 'none',
+              scrollTrigger: scrub(el.parentElement, 'top 85%', 'bottom 60%'),
+            })
+          })
+
+          each('leave', (el, way) => {
+            const fades = way === 'fade'
+            gsap.to(el, {
+              ...(fades ? { y: -60, opacity: 0 } : { scale: 1.09, transformOrigin: '50% 100%' }),
+              ease: 'none',
+              scrollTrigger: scrub(el.closest('section'), 'top top', fades ? 'bottom 45%' : 'bottom top'),
+            })
+          })
+
+          each('lag', (el) => {
+            if (window.innerWidth < 700) return
+            gsap.fromTo(el, { y: 50 }, { y: -50, ease: 'none', scrollTrigger: scrub(el.parentElement) })
+          })
+
+          each('count', (el) => {
+            gsap.from(el, {
+              textContent: 0,
+              snap: { textContent: 1 },
+              duration: 1.6,
+              ease: 'power1.out',
+              scrollTrigger: { trigger: el, start: 'top 88%' },
+            })
+          })
+
+        }
+
+        /* A new page opens at once: only what is on screen is prepared before it is shown.
+           The other sections follow one by one in the free moments right after. */
+        const waiting = [...root.children]
+        const prepare = (section) => {
+          part = section
+          context.add(moveAll)
+        }
+        const prepareNext = () => {
+          if (!waiting.length) return
+          prepare(waiting.shift())
+          next = setTimeout(prepareNext, 16)
+        }
+        let next = 0
+        const frame = requestAnimationFrame(() => {
+          const isSeen = (section) => {
+            const { top, bottom } = section.getBoundingClientRect()
+            return bottom > 0 && top < window.innerHeight
           }
-          gsap.from(el, {
-            strokeDashoffset: 1,
-            ease: 'none',
-            scrollTrigger: scrub(el.parentElement, 'top 85%', 'bottom 60%'),
-          })
+          const seen = waiting.filter(isSeen)
+          seen.forEach((section) => waiting.splice(waiting.indexOf(section), 1))
+          seen.forEach(prepare)
+          next = setTimeout(prepareNext, 60)
         })
 
-        each('leave', (el, way) => {
-          const fades = way === 'fade'
-          gsap.to(el, {
-            ...(fades ? { y: 110, opacity: 0 } : { scale: 1.09, transformOrigin: '50% 100%' }),
-            ease: 'none',
-            scrollTrigger: scrub(el.closest('section'), 'top top', fades ? 'bottom 45%' : 'bottom top'),
-          })
-        })
+        stopPreparing = () => {
+          cancelAnimationFrame(frame)
+          clearTimeout(next)
+        }
 
-        each('lag', (el) => {
-          if (window.innerWidth < 700) return
-          gsap.fromTo(el, { y: 50 }, { y: -50, ease: 'none', scrollTrigger: scrub(el.parentElement) })
-        })
-
-        each('count', (el) => {
-          gsap.from(el, {
-            textContent: 0,
-            snap: { textContent: 1 },
-            duration: 1.6,
-            ease: 'power1.out',
-            scrollTrigger: { trigger: el, start: 'top 88%' },
-          })
-        })
-
-        return () => splits.forEach((split) => split.revert())
+        return () => {
+          stopPreparing()
+          splits.forEach((split) => split.revert())
+        }
       },
     )
 
@@ -192,7 +239,10 @@ export default function useMotion(ref) {
     document.fonts.ready.then(() => alive && ScrollTrigger.refresh())
     return () => {
       alive = false
-      media.revert()
+      stopPreparing()
+      /* Putting everything back takes time, and a page that is gone does not need it. */
+      if (root.isConnected) media.revert()
+      else media.kill()
     }
   }, [ref])
 }

@@ -1,0 +1,126 @@
+/* --w: width of one card. On phones the days stand above the rest. */
+.clock {
+  --w: min(13vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 14px;
+}
+
+.group {
+  text-align: center;
+}
+
+.group:first-child {
+  --w: min(24vw, 120px);
+  flex-basis: 100%;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--w) * 0.06);
+}
+
+.name {
+  display: block;
+  margin-top: 12px;
+  color: rgb(255 255 255 / 0.85);
+  font: 500 1.0625rem/1.3 var(--font-ui);
+}
+
+.card {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.4);
+  filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.35));
+  perspective: 500px;
+}
+
+.half {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  height: calc(50% - 1px);
+  background: #ffffff;
+  color: var(--color-navy);
+  backface-visibility: hidden;
+}
+
+.half b {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(var(--w) * 1.4);
+  font: 700 calc(var(--w) * 1.12) / calc(var(--w) * 1.4) var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.group:first-child .half {
+  color: var(--color-purple);
+}
+
+.top {
+  top: 0;
+  border-radius: calc(var(--w) * 0.12) calc(var(--w) * 0.12) 0 0;
+  transform-origin: 50% 100%;
+}
+
+.top b {
+  top: 0;
+}
+
+.bottom {
+  bottom: 0;
+  border-radius: 0 0 calc(var(--w) * 0.12) calc(var(--w) * 0.12);
+  background: #ece7f8;
+  transform-origin: 50% 0;
+}
+
+.bottom b {
+  bottom: 0;
+}
+
+.falling {
+  animation: fall 0.22s ease-in both;
+}
+
+.landing {
+  animation: land 0.22s ease-out 0.22s both;
+}
+
+@keyframes fall {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes land {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+
+@media (min-width: 760px) {
+  .clock,
+  .group:first-child {
+    --w: min(8.6vw, 112px);
+  }
+
+  .clock {
+    flex-wrap: nowrap;
+    gap: min(2.4vw, 32px);
+  }
+
+  .group:first-child {
+    flex-basis: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling,
+  .landing {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

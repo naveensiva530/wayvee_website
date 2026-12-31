@@ -96,6 +96,36 @@
   color: var(--color-purple);
 }
 
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+
+.group li img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* The arrow beside "Services" turns while the panel is open. Phones show the services at once. */
+.group > a svg {
+  display: none;
+  width: 16px;
+  margin: 0 -6px 0 5px;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .cta {
   display: none;
   padding: 13px 22px;
@@ -159,7 +189,7 @@
     right: 20px;
     display: none;
     gap: 4px;
-    width: 184px;
+    width: min(280px, 100vw - 40px);
     padding: 8px;
     border-radius: 26px;
     /* More solid than the bar: it covers the headline */
@@ -168,6 +198,22 @@
 
   .nav.open {
     display: grid;
+  }
+
+  .nav a {
+    text-align: left;
+  }
+
+  .group > a {
+    display: block;
+  }
+
+  .group li a {
+    padding: 8px 14px 8px 24px;
+    border-radius: 16px;
+    color: #dccbff;
+    font-size: 0.9375rem;
+    line-height: 1.35;
   }
 }
 
@@ -189,6 +235,106 @@
 
   .toggle {
     display: none;
+  }
+
+  .group {
+    position: relative;
+    display: flex;
+  }
+
+  .group > a {
+    display: flex;
+    align-items: center;
+  }
+
+  .group > a svg {
+    display: block;
+  }
+
+  .groupOpen > a svg {
+    rotate: 180deg;
+  }
+
+  /* The panel rolls down from the bar and its lines follow one after the other.
+     The space above it belongs to it, so that the mouse can cross it. */
+  .group ul {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 370px;
+    padding-top: 14px;
+    visibility: hidden;
+    clip-path: inset(0 -50px 100%);
+    translate: -50%;
+    transition:
+      clip-path 0.25s ease-in,
+      visibility 0.25s;
+  }
+
+  .groupOpen ul {
+    visibility: visible;
+    clip-path: inset(0 -50px -70px);
+    transition:
+      clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .group li {
+    --wait: 0.05s;
+    padding-inline: 8px;
+    background: #ffffff;
+  }
+
+  .group li:first-child {
+    padding-top: 8px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .group li:last-child {
+    padding-bottom: 8px;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 24px 40px -8px rgb(8 10 70 / 0.35);
+  }
+
+  .group li a {
+    padding: 11px 14px;
+    border-radius: 16px;
+    color: var(--color-navy);
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      opacity 0.2s,
+      transform 0.2s;
+  }
+
+  .groupOpen li a {
+    opacity: 1;
+    transform: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      opacity 0.3s var(--wait),
+      transform 0.4s var(--wait) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group li:nth-child(2) {
+    --wait: 0.09s;
+  }
+
+  .group li:nth-child(3) {
+    --wait: 0.13s;
+  }
+
+  .group li:nth-child(4) {
+    --wait: 0.17s;
+  }
+
+  .group li a:hover,
+  .group li a[aria-current='page'] {
+    background: #f0eafd;
+    color: var(--color-purple);
   }
 }
 
@@ -264,6 +410,9 @@
   .logo,
   .logo img,
   .nav,
+  .group ul,
+  .group li a,
+  .group > a svg,
   .toggle span {
     transition: none;
   }

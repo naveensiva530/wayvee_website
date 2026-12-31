@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import SectionTitle from '@/components/ui/SectionTitle'
 import { TESTIMONIALS } from './testimonials'
 import styles from './Testimonials.module.css'
 
@@ -10,14 +11,18 @@ gsap.registerPlugin(ScrollTrigger)
 const PLACES = 8
 const SECONDS = 4
 
+/* Shown twice, exactly on top of each other: navy on white, and white on the colour. */
 function Title({ text, hidden }) {
-  const Heading = hidden ? 'p' : 'h2'
   return (
     <div className={styles.title} aria-hidden={hidden || undefined}>
-      <p>What clients say about us</p>
-      <Heading id={hidden ? undefined : 'testimonials-title'} className={styles.heading}>
-        {text}
-      </Heading>
+      <SectionTitle
+        id={hidden ? undefined : 'testimonials-title'}
+        label="What clients say about us"
+        first={text[0]}
+        second={text[1]}
+        centred
+        onDark={hidden}
+      />
     </div>
   )
 }
@@ -26,7 +31,7 @@ function Title({ text, hidden }) {
    leaves white. Cards move by themselves; the round photos below choose one. */
 export default function Testimonials({
   items = TESTIMONIALS,
-  title = 'We are proud of the businesses we work with. Hear from them how it went.',
+  title = ['We are proud of the businesses we work with.', 'Hear from them how it went.'],
 }) {
   const count = items.length
   const all = Array.from({ length: Math.ceil(PLACES / count) }, () => items).flat()
@@ -111,7 +116,7 @@ export default function Testimonials({
                 <figure>
                   <blockquote>{quote}</blockquote>
                   <figcaption>
-                    <img src={photo} alt="" draggable="false" />
+                    <img loading="lazy" src={photo} alt="" draggable="false" />
                     <span>
                       <strong>{name}</strong>
                       {role}, {service}
@@ -136,7 +141,7 @@ export default function Testimonials({
                   aria-hidden={place < 0 || undefined}
                   onClick={() => setTurn(turn + place)}
                 >
-                  <img src={photo} alt="" />
+                  <img loading="lazy" src={photo} alt="" />
                   <svg viewBox="0 0 200 200" aria-hidden="true">
                     <path id={`face-${slot}`} d="M100 100m-69 0a69 69 0 1 1 138 0a69 69 0 1 1-138 0" fill="none" />
                     <text textLength="428" lengthAdjust="spacing">

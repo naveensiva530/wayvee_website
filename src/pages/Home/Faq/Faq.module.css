@@ -17,55 +17,69 @@
 }
 
 .item {
+  --fold: 0.55s cubic-bezier(0.45, 0, 0.15, 1);
   border-radius: 24px;
   background: #f0eafd;
   transition:
-    background 0.4s,
-    color 0.4s;
-  interpolate-size: allow-keywords;
+    background var(--fold),
+    color var(--fold);
 }
 
-.item:not([open]):hover {
+.item:not([data-open]):hover {
   background: #e2d6fb;
 }
 
-.item[open] {
+.item[data-open] {
   background: var(--color-purple);
   color: #ffffff;
 }
 
-.item::details-content {
-  overflow: clip;
-  height: 0;
+/* The row grows from nothing to the height of the answer, and back at the same pace:
+   while one question closes and another opens, the list does not jump. */
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
   transition:
-    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    content-visibility 0.5s allow-discrete;
+    grid-template-rows var(--fold),
+    visibility 0.55s;
 }
 
-.item[open]::details-content {
-  height: auto;
+.item[data-open] .answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
-.item summary {
+.answer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.item h3 {
+  margin: 0;
+  color: inherit;
+}
+
+.item button {
   display: flex;
   gap: 20px;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   min-height: 72px;
   box-sizing: border-box;
   padding: 14px 16px 14px 24px;
+  border: 0;
   border-radius: 24px;
+  background: none;
+  color: inherit;
   font: 600 clamp(1.125rem, 1.6vw, 1.375rem)/1.3 var(--font-heading);
   letter-spacing: -0.015em;
+  text-align: left;
   cursor: pointer;
-  list-style: none;
 }
 
-.item summary::-webkit-details-marker {
-  display: none;
-}
-
-.item summary:focus-visible {
+.item button:focus-visible {
   outline: 3px solid #b48cff;
   outline-offset: 2px;
 }
@@ -80,10 +94,10 @@
   border-radius: 50%;
   background: #ffffff;
   color: var(--color-purple);
-  transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: rotate var(--fold);
 }
 
-.item[open] .sign {
+.item[data-open] .sign {
   rotate: 135deg;
 }
 
@@ -99,6 +113,20 @@
   padding: 2px 76px 26px 24px;
   font-size: 1.125rem;
   line-height: 1.55;
+  opacity: 0;
+  translate: 0 -10px;
+  transition:
+    opacity 0.25s,
+    translate var(--fold);
+}
+
+/* The words come in once there is room for them. */
+.item[data-open] p {
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.4s 0.15s,
+    translate var(--fold);
 }
 
 .contact {
@@ -129,7 +157,7 @@
     align-self: end;
   }
 
-  .item summary {
+  .item button {
     padding-left: 30px;
   }
 
@@ -140,7 +168,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .item,
-  .item::details-content,
+  .answer,
+  .item p,
+  .item[data-open] p,
   .sign {
     transition: none;
   }

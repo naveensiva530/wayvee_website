@@ -27,7 +27,7 @@ export default function Problems() {
         <div className={styles.columns}>
           <div className={styles.past}>
             <div className={styles.picture} data-open="middle" data-start="top 65%">
-              <img src={before} alt="A man carrying a tall pile of paper files" />
+              <img loading="lazy" src={before} alt="A tall pile of paper files" />
             </div>
             <h3 data-fade="up">Before Wayvee</h3>
             <ul>
@@ -40,7 +40,7 @@ export default function Problems() {
           </div>
           <div className={styles.present}>
             <div className={styles.picture} data-open="sides" data-start="top 55%" data-delay="0.5">
-              <img src={after} alt="Two smiling colleagues working on one laptop" />
+              <img loading="lazy" src={after} alt="Two smiling colleagues working on one laptop" />
             </div>
             <h3 data-fade="up">With Wayvee</h3>
             <ul>

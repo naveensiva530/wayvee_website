@@ -3,8 +3,11 @@ import office from '@/assets/images/home/photos/place-office.webp'
 import shop from '@/assets/images/home/photos/place-shop.webp'
 import warehouse from '@/assets/images/home/photos/place-warehouse.webp'
 
-/* PLACEHOLDERS. Before the website goes live, replace the words, names and photos with
-   real reviews, used with the permission of each client. */
+/* false hides the section. Put real reviews below before the site goes live. */
+export const SHOW_TESTIMONIALS = true
+
+/* PLACEHOLDERS. Replace the words, names and photos with real reviews, used with the permission
+   of each client. */
 export const TESTIMONIALS = [
   {
     service: 'Odoo ERP',

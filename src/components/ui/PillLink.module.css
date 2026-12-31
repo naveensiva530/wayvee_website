@@ -3,6 +3,8 @@
   --on-fill: #ffffff;
   --spot: var(--color-navy);
   --on-spot: #ffffff;
+  --size: 52px;
+  --move: 0.45s cubic-bezier(0.3, 0.8, 0.2, 1);
   display: inline-flex;
   align-items: center;
   font-family: var(--font-ui);
@@ -21,18 +23,21 @@
   border-radius: 99px;
   background: var(--fill);
   color: var(--on-fill);
+  transition: translate var(--move), background 0.3s, color 0.3s;
 }
 
 .circle {
+  position: relative;
+  left: 0;
   display: grid;
   flex: none;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
   background: var(--spot);
   color: var(--on-spot);
-  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: left var(--move), background 0.3s, color 0.3s;
 }
 
 .circle svg {
@@ -40,11 +45,30 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: rotate 0.35s;
+  transition: rotate var(--move);
+}
+
+/* The arrow rolls over the words to the front, and the words make room for it. The link itself keeps
+   its size, so all of it can be clicked the whole time. */
+/* The two colours change places. */
+.link:hover {
+  --fill: var(--color-navy);
+  --spot: var(--color-purple);
+}
+
+.light:hover {
+  --fill: #b48cff;
+  --on-fill: var(--color-navy);
+  --spot: #ffffff;
+  --on-spot: var(--color-navy);
+}
+
+.link:hover .text {
+  translate: var(--size) 0;
 }
 
 .link:hover .circle {
-  translate: 6px 0;
+  left: calc(var(--size) - 100%);
 }
 
 .link:hover .circle svg {
@@ -59,4 +83,10 @@
 
 .light:focus-visible {
   outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    --move: 0s;
+  }
 }

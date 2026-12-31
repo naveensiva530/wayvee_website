@@ -1,0 +1,31 @@
+.social {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "li" in front, so that the plain links of the footer do not win. */
+.social li a,
+.social li span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-navy);
+  transition: background 0.3s, color 0.3s;
+}
+
+.social li a:hover {
+  background: var(--color-purple);
+  color: #ffffff;
+}
+
+.social svg {
+  width: 22px;
+  height: 22px;
+}

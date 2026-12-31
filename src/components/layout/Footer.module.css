@@ -136,6 +136,35 @@
   letter-spacing: -0.02em;
 }
 
+/* Links look like links: underlined, with an arrow that moves on hover. */
+.services a span,
+.menu a span {
+  text-decoration: underline 1px rgb(255 255 255 / 0.4);
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color 0.3s;
+}
+
+.services a:hover span,
+.menu a:hover span {
+  text-decoration-color: currentColor;
+}
+
+.services a svg,
+.menu a svg {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.3em;
+  color: #b48cff;
+  vertical-align: -0.05em;
+  transition: transform 0.3s;
+}
+
+.services a:hover svg,
+.menu a:hover svg {
+  transform: translate(3px, -3px);
+}
+
 .offer {
   max-width: 400px;
   margin-top: 56px;
@@ -155,12 +184,9 @@
   color: #b48cff;
 }
 
-.offer p {
-  margin: 12px 0 22px;
-}
-
-/* Looks like the field of a form, and leads to the contact page. */
+/* The mail address written here is sent to Wayvee. */
 .field {
+  margin-top: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -168,24 +194,79 @@
   border: 1px solid rgb(255 255 255 / 0.24);
   border-radius: 99px;
   background: rgb(4 14 72 / 0.6);
-  font: 500 0.9375rem var(--font-ui);
+  transition: border-color 0.3s;
 }
 
-.field span {
+.field:focus-within {
+  border-color: #c3a2ff;
+}
+
+/* 16px: phones zoom in on smaller fields. */
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 12px 12px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #ffffff;
+  font: 500 1rem var(--font-ui);
+}
+
+.field input::placeholder {
+  color: rgb(255 255 255 / 0.72);
+  opacity: 1;
+}
+
+.field button {
+  flex: none;
   padding: 15px 30px;
+  border: 0;
   border-radius: 99px;
   background: var(--color-purple);
   color: #ffffff;
-  font-weight: 600;
+  font: 600 0.9375rem var(--font-ui);
+  cursor: pointer;
   transition: background 0.3s;
 }
 
-.field:hover span {
+.field button:hover {
   background: #8a49f0;
 }
 
+.field button:focus-visible {
+  outline: 3px solid #c3a2ff;
+  outline-offset: 2px;
+}
+
+.answer {
+  margin: 14px 0 0;
+  color: #ffffff;
+}
+
+.answer:empty {
+  display: none;
+}
+
 .legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   margin: 56px 0 0;
+}
+
+@media (max-width: 479px) {
+  .field {
+    padding-left: 20px;
+  }
+
+  .field input {
+    padding-right: 6px;
+  }
+
+  .field button {
+    padding-inline: 20px;
+  }
 }
 
 @media (min-width: 600px) and (max-width: 999px) {
@@ -252,7 +333,7 @@
   .hold::after {
     content: '';
     display: block;
-    height: 100vh;
+    height: 70vh;
   }
 
   .footer {

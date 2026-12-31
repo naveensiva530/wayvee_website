@@ -1,0 +1,18 @@
+.section {
+  overflow: clip;
+  padding-block: 88px;
+  background: #ffffff;
+}
+
+.intro {
+  max-width: 44em;
+  margin: 20px auto 0;
+  color: #4a5063;
+  font-size: 1.125rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.intro strong {
+  color: var(--color-navy);
+}

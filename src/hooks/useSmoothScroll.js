@@ -34,7 +34,7 @@ export default function useSmoothScroll() {
 
 /* Goes to an element, or to the top (0): softly within a page, at once on a new page. */
 export function scrollToPlace(target, soft) {
-  if (active) active.scrollTo(target, { immediate: !soft, force: true, duration: 0.8 })
+  if (active) active.scrollTo(target, { immediate: !soft, force: true, duration: 0.5 })
   else if (target) target.scrollIntoView()
   else window.scrollTo(0, 0)
 }

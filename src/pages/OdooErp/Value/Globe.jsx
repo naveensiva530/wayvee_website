@@ -10,11 +10,14 @@ const mapPlace = ({ lat, lon }) => {
   return `${((4 * across - 0.5) / 3) * 100}% ${(2 * down - 0.5) * 100}%`
 }
 
+const FLIGHT_SECONDS = 2
+
 /* The 3D code is only loaded when the section is near. Until then, and where 3D does not work,
    a flat map stands in the same place, so the height of the page never changes. */
 export default function Globe({ country }) {
   const canvasRef = useRef(null)
   const [globe, setGlobe] = useState(null)
+  const [flying, setFlying] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -23,7 +26,7 @@ export default function Globe({ country }) {
       try {
         const { createGlobe } = await import('./globeScene')
         if (cancelled) return
-        created = await createGlobe(canvasRef.current, COUNTRIES)
+        created = await createGlobe(canvasRef.current, COUNTRIES, setFlying)
         if (cancelled) created.dispose()
         else setGlobe(created)
       } catch {
@@ -48,7 +51,7 @@ export default function Globe({ country }) {
 
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    globe?.show(country, still ? 0 : 1.1)
+    globe?.show(country, still ? 0 : FLIGHT_SECONDS)
   }, [globe, country])
 
   return (
@@ -60,7 +63,7 @@ export default function Globe({ country }) {
         />
       )}
       <canvas ref={canvasRef} />
-      <span className={styles.pin} />
+      <span className={styles.pin} data-flying={flying || undefined} />
     </div>
   )
 }

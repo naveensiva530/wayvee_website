@@ -10,6 +10,13 @@ React (JavaScript) + Vite + React Router + Tailwind CSS.
 - `npm run preview`: serve the production build locally
 - `npm run lint`: check the code
 
+## Hosting (cPanel)
+
+1. `npm run build`
+2. Upload everything inside `dist/`, also the hidden `.htaccess`, to `public_html`.
+
+The forms are mailed to info@wayvee.in by `public/enquiry.php`.
+
 ## Structure
 
 ```
@@ -34,6 +41,7 @@ src/
 1. Create `src/pages/Name/Name.jsx`.
 2. Add its path (and menu link) in `src/constants/navigation.js`.
 3. Add its route in `src/routes/AppRoutes.jsx`.
+4. Add its title and description in `src/constants/seo.js`. Without this the hosting answers "Page not found".
 
 ## Deployment
 

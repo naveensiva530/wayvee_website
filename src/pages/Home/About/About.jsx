@@ -37,12 +37,12 @@ export default function About() {
           <div className={styles.pictures}>
             <div className={styles.main} data-open="sides" data-parallax>
               <div>
-                <img src={planning} alt="" width="1100" height="1000" />
+                <img loading="lazy" src={planning} alt="" width="1100" height="1000" />
               </div>
             </div>
             <div className={styles.second} data-open="middle" data-delay="0.45" data-parallax>
               <div>
-                <img src={table} alt="" width="640" height="640" />
+                <img loading="lazy" src={table} alt="" width="640" height="640" />
               </div>
             </div>
             <div className={styles.badge} data-pop data-delay="1.1">
@@ -52,7 +52,7 @@ export default function About() {
                   <textPath href="#badge-ring">Technology with purpose • Innovation with impact •</textPath>
                 </text>
               </svg>
-              <img src="/favicon.png" alt="" />
+              <img loading="lazy" src="/favicon.png" alt="" />
             </div>
           </div>
 

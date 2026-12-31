@@ -49,7 +49,7 @@ export default function WhyWayvee() {
               if (!photo) return <span key={index} data-piece="word">{`${word} `}</span>
               return (
                 <span key={index} className={styles.photo} data-piece="photo">
-                  <img src={PHOTOS[photo[1]]} alt="" />
+                  <img loading="lazy" src={PHOTOS[photo[1]]} alt="" />
                 </span>
               )
             })}

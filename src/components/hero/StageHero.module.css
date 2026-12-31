@@ -1,0 +1,213 @@
+/* Full page width, only while this page is open. */
+:global(main):has(.hero) {
+  max-width: none;
+  padding: 0;
+}
+
+/* A dark stage in the brand navy, with a purple spotlight behind the team.
+   It starts at the top of the page, underneath the floating header. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: calc(var(--header-height) + 44px);
+  background:
+    radial-gradient(
+      58% 62% at 50% 74%,
+      #b48cff 0%,
+      #8a4cf0 26%,
+      rgb(112 40 224 / 0.75) 52%,
+      transparent 100%
+    ),
+    var(--color-navy);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: #ffffff;
+  font-size: clamp(2.125rem, 8.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.line {
+  display: block;
+  animation: reveal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.highlight {
+  color: #cdb6ff;
+  animation-delay: 0.05s;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  animation: reveal 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.actions a {
+  padding: 14px 24px;
+}
+
+/* The lowest part of the picture is empty desk: a little of it is cropped, measured on the picture
+   itself, so that the tablet always stays whole. */
+.scene {
+  --size: min(110vw, 1000px);
+  flex: none;
+  width: var(--size);
+  margin: 0 0 calc(var(--size) * -0.02);
+}
+
+/* On the white floor, over its lowest part. */
+.services {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin-top: -44px;
+  padding: 0 12px 12px;
+}
+
+.services ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* White below the scene, where the row needs more room than the floor has. */
+.services::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 44px -50vw 0;
+  background: #ffffff;
+}
+
+.services li a {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  height: 100%;
+  padding: 7px 4px;
+  border: 1px solid #d9caf8;
+  border-radius: 8px;
+  background: #f3eefe;
+  color: var(--color-navy);
+  font: 600 0.8125rem/1.15 var(--font-ui);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    translate 0.2s;
+}
+
+.services li a:hover {
+  background: var(--color-purple);
+  color: #ffffff;
+}
+
+.services li a:hover {
+  translate: 0 -3px;
+}
+
+.services a:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 2px;
+}
+
+.services img {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(45%);
+  }
+  to {
+    clip-path: inset(-10% -10% -20% -10%);
+  }
+}
+
+@media (min-width: 700px) {
+  .services ul {
+    grid-template-columns: 1fr 1fr 1fr 1.35fr;
+    gap: 14px;
+  }
+
+  .services li a {
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1000px) {
+  .services {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    margin: 0;
+    translate: -50%;
+  }
+
+  .services::before {
+    content: none;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 24px);
+  }
+
+  .inner {
+    justify-content: space-between;
+    min-height: calc(100svh - var(--header-height) - 24px);
+  }
+
+  .title {
+    font-size: clamp(2.75rem, min(4.4vw, 7.4svh), 5.25rem);
+  }
+
+  /* As big as the space under the text allows. The upper part of the picture is empty,
+     so it reaches up behind the buttons. */
+  .scene {
+    --size: clamp(560px, calc((84svh - 204px) / 0.498), min(74vw, 1500px));
+    margin: calc(var(--size) * -0.12) 0 calc(var(--size) * -0.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .actions {
+    animation: none;
+  }
+}

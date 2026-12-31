@@ -1,0 +1,123 @@
+.journey {
+  overflow: clip;
+  padding-block: 88px;
+  background: radial-gradient(46% 60% at 26% 62%, rgb(112 40 224 / 0.75), transparent) var(--color-navy);
+  color: #ffffff;
+}
+
+.way {
+  display: grid;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.photos {
+  overflow: hidden;
+  height: 62vw;
+  border-radius: 24px;
+}
+
+.photos > div {
+  position: relative;
+  height: 100%;
+}
+
+.photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.photos .shown {
+  opacity: 1;
+}
+
+.way ol {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line from the first icon to the last. */
+.way ol::before {
+  content: '';
+  position: absolute;
+  inset: 40px auto 40px 40px;
+  width: 2px;
+  background: #b48cff;
+}
+
+.way button {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: #dcd6f5;
+  font: 400 1rem/1.4 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.way button[aria-pressed='true'] {
+  background: #ffffff;
+  color: #4a5063;
+}
+
+.way button:focus-visible {
+  outline: 3px solid #b48cff;
+  outline-offset: 2px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f0eafd;
+}
+
+.icon img {
+  width: 28px;
+  height: auto;
+}
+
+.way strong {
+  display: block;
+  color: #ffffff;
+  font: 700 1.375rem/1.25 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.way [aria-pressed='true'] strong {
+  color: var(--color-purple);
+}
+
+@media (min-width: 900px) {
+  .way {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+
+  .photos {
+    height: auto;
+    min-height: 100%;
+  }
+}

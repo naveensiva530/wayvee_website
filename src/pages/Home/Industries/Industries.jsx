@@ -21,7 +21,7 @@ const COLUMNS = [
     { name: 'Trading and distribution', text: 'Purchase, stock and delivery in one place', photo: warehouse },
   ],
   [
-    { name: 'Healthcare', text: 'Staff shifts, supplies and billing together', photo: clinic, focus: '88% 50%' },
+    { name: 'Healthcare', text: 'Staff shifts, supplies and billing together', photo: clinic, focus: '52% 50%' },
     { name: 'Professional services', text: 'Projects, people and invoices in one system', photo: office },
   ],
 ]
@@ -52,7 +52,7 @@ export default function Industries() {
                     data-open={index === 1 ? 'middle' : 'sides'}
                     data-delay={index * 0.2}
                   >
-                    <img src={photo} alt="" width="1280" height="960" style={{ objectPosition: focus }} />
+                    <img loading="lazy" src={photo} alt="" width="1280" height="960" style={{ objectPosition: focus }} />
                   </div>
                   <h3 data-fade="up">{name}</h3>
                   <p data-fade="up" data-delay="0.1">{text}</p>

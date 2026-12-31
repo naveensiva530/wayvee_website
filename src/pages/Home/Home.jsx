@@ -10,6 +10,7 @@ import Problems from './Problems/Problems'
 import Services from './Services/Services'
 import SlideOver from './SlideOver'
 import Testimonials from './Testimonials/Testimonials'
+import { SHOW_TESTIMONIALS } from './Testimonials/testimonials'
 import WhyWayvee from './WhyWayvee/WhyWayvee'
 
 export default function Home() {
@@ -18,22 +19,19 @@ export default function Home() {
   useMotion(sectionsRef)
 
   return (
-    <>
-      <title>Wayvee</title>
-      <div ref={sectionsRef}>
-        <Hero />
-        <About />
-        <SlideOver>
-          <Services />
-          <Problems />
-        </SlideOver>
-        <Industries />
-        <Curtains>
-          <WhyWayvee />
-          <Testimonials />
-        </Curtains>
-        <Faq />
-      </div>
-    </>
+    <div ref={sectionsRef}>
+      <Hero />
+      <About />
+      <SlideOver>
+        <Services />
+        <Problems />
+      </SlideOver>
+      <Industries />
+      <Curtains>
+        <WhyWayvee />
+        {SHOW_TESTIMONIALS && <Testimonials />}
+      </Curtains>
+      <Faq />
+    </div>
   )
 }

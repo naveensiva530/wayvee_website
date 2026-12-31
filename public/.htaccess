@@ -1,0 +1,34 @@
+# For the cPanel hosting (Apache). In the file manager it is only visible with "Show Hidden Files".
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # The old address of this page, and addresses with a slash at the end
+  RewriteRule ^products/?$ /services [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Every page of the website has its own file in the folder "pages": /about is pages/about.html
+  RewriteCond %{DOCUMENT_ROOT}/pages%{REQUEST_URI}.html -f
+  RewriteRule ^ /pages%{REQUEST_URI}.html [L]
+</IfModule>
+
+# Everything else: the "Page Not Found" of the website
+ErrorDocument 404 /index.html
+
+# Files in assets get a new name when they change, so browsers may keep them. The page itself is always checked.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|png|jpg|svg|mp4|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>

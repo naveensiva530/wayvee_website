@@ -17,7 +17,7 @@
 .label {
   margin: 0 0 20px;
   color: var(--color-purple);
-  font: 600 1.0625rem/1.5 var(--font-ui);
+  font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.4 var(--font-ui);
   text-align: center;
 }
 

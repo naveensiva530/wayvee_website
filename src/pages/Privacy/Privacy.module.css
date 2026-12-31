@@ -1,0 +1,21 @@
+.policy {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 72px 20px 88px;
+  color: #4a5063;
+  font-size: 1.125rem;
+}
+
+.policy h2 {
+  margin: 40px 0 8px;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.policy a {
+  color: var(--color-purple);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
