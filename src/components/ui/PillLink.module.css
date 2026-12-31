@@ -4,7 +4,7 @@
   --spot: var(--color-navy);
   --on-spot: #ffffff;
   --size: 52px;
-  --move: 0.45s cubic-bezier(0.3, 0.8, 0.2, 1);
+  --move: 0.3s cubic-bezier(0.3, 0.8, 0.2, 1);
   display: inline-flex;
   align-items: center;
   font-family: var(--font-ui);

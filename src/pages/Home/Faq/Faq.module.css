@@ -17,7 +17,7 @@
 }
 
 .item {
-  --fold: 0.55s cubic-bezier(0.45, 0, 0.15, 1);
+  --fold: 0.38s cubic-bezier(0.45, 0, 0.15, 1);
   border-radius: 24px;
   background: #f0eafd;
   transition:
@@ -42,7 +42,7 @@
   visibility: hidden;
   transition:
     grid-template-rows var(--fold),
-    visibility 0.55s;
+    visibility 0.38s;
 }
 
 .item[data-open] .answer {
@@ -125,7 +125,7 @@
   opacity: 1;
   translate: 0;
   transition:
-    opacity 0.4s 0.15s,
+    opacity 0.28s 0.1s,
     translate var(--fold);
 }
 

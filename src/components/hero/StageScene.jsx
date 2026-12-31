@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import useMouseDepth from '@/hooks/useMouseDepth'
+import useResting from '@/hooks/useResting'
 import styles from './StageScene.module.css'
 
 const files = import.meta.glob('@/assets/images/hero/*.webp', {
@@ -67,6 +68,7 @@ function standingBox(width, height) {
 export default function StageScene({ picture: { src, alt, width, height } }) {
   const ref = useRef(null)
   useMouseDepth(ref)
+  useResting(ref)
 
   const standing = Boolean(width)
   const box = standing ? standingBox(width, height) : SCENE

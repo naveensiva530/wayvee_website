@@ -41,6 +41,12 @@
   }
 }
 
+/* While it is out of sight, see useResting.js */
+[data-resting] *,
+[data-resting] *::after {
+  animation-play-state: paused !important;
+}
+
 /* Centred page width. Not named "container", which is a Tailwind class. */
 @layer components {
   .page-container {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionTitle from '@/components/ui/SectionTitle'
+import useResting from '@/hooks/useResting'
 import { TESTIMONIALS } from './testimonials'
 import styles from './Testimonials.module.css'
 
@@ -38,6 +39,7 @@ export default function Testimonials({
   const half = Math.floor(all.length / 2)
   const sectionRef = useRef(null)
   const colourRef = useRef(null)
+  useResting(sectionRef)
   const swipeRef = useRef(0)
   /* Goes on counting in both directions; the place of a slot follows from it. */
   const [turn, setTurn] = useState(0)

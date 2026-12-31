@@ -85,7 +85,7 @@
   inset: 0 auto 0 50%;
   width: var(--card);
   transform: translateX(calc(-50% + var(--place) * (100% + 28px)));
-  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 /* These jump from one end to the other, out of sight. */
@@ -104,7 +104,7 @@
   border-radius: 12px;
   background: rgb(243 238 254 / 0.8);
   color: var(--color-navy);
-  transition: background 0.6s;
+  transition: background 0.4s;
 }
 
 .cards li[data-active] figure {
@@ -154,8 +154,8 @@
   aspect-ratio: 1;
   transform: translate(calc(-50% + var(--side) * var(--away) * var(--face)), -50%);
   transition:
-    transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
-    width 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.55s cubic-bezier(0.3, 0.7, 0.2, 1),
     opacity 0.4s;
 }
 
@@ -209,7 +209,7 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  transition: scale 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition: scale 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 /* The photo of the chosen one makes room for the name around it. */
@@ -223,11 +223,11 @@
   width: 100%;
   opacity: 0;
   transition: opacity 0.5s;
-  animation: round 16s linear infinite;
 }
 
 .faces .far0 svg {
   opacity: 1;
+  animation: round 16s linear infinite;
 }
 
 .faces text {

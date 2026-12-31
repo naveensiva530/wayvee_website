@@ -183,9 +183,15 @@
 }
 
 @media (max-width: 767px) {
+  /* Nearly solid here, so a blur behind it is not seen, but it would slow down the scrolling. */
+  .inner::before,
+  .nav {
+    backdrop-filter: none;
+  }
+
   .nav {
     position: absolute;
-    top: calc(100% + 4px);
+    top: calc(100% + 18px);
     right: 20px;
     display: none;
     gap: 4px;
@@ -206,6 +212,12 @@
 
   .group > a {
     display: block;
+  }
+
+  /* On the page of one service only that service is marked, not "Services" as well. */
+  .group:has(li a[aria-current='page']) > a {
+    background: none;
+    color: #ffffff;
   }
 
   .group li a {
@@ -275,12 +287,12 @@
     visibility: visible;
     clip-path: inset(0 -50px -70px);
     transition:
-      clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s;
   }
 
   .group li {
-    --wait: 0.05s;
+    --wait: 0.03s;
     padding-inline: 8px;
     background: #ffffff;
   }
@@ -315,20 +327,20 @@
     transition:
       background-color 0.2s,
       color 0.2s,
-      opacity 0.3s var(--wait),
-      transform 0.4s var(--wait) cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.2s var(--wait),
+      transform 0.28s var(--wait) cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .group li:nth-child(2) {
-    --wait: 0.09s;
+    --wait: 0.05s;
   }
 
   .group li:nth-child(3) {
-    --wait: 0.13s;
+    --wait: 0.07s;
   }
 
   .group li:nth-child(4) {
-    --wait: 0.17s;
+    --wait: 0.09s;
   }
 
   .group li a:hover,

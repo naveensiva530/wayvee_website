@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import logo from '@/assets/logo/wayvee-logo.png'
 import { CONTACT, PHONE_DIGITS } from '@/constants/contact'
 import { NAV_LINKS, PATHS } from '@/constants/navigation'
 import { SERVICES } from '@/constants/services'
+import useResting from '@/hooks/useResting'
 import sendEnquiry from '@/utils/sendEnquiry'
 import FooterTitle from './FooterTitle'
 import SocialLinks from './SocialLinks'
@@ -22,6 +23,8 @@ function Arrow() {
 export default function Footer() {
   /* '', 'sending', 'sent', 'test' or 'failed' */
   const [state, setState] = useState('')
+  const ref = useRef(null)
+  useResting(ref)
 
   const send = async (event) => {
     event.preventDefault()
@@ -37,7 +40,7 @@ export default function Footer() {
   }
 
   return (
-    <div className={styles.hold} data-hold>
+    <div ref={ref} className={styles.hold} data-hold>
       <footer className={styles.footer}>
         <FooterTitle id="start-title" className={styles.start}>
           Want to Start?

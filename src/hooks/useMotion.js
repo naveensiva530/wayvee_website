@@ -22,10 +22,11 @@ const delayOf = (el) => Number(el.dataset.delay ?? 0) * 0.2
                          both close again when they leave the screen, and open on return
    data-drift="left"     moves sideways from that side while scrolling, or "right"
    data-spin             turns while scrolling; [data-still] inside stays upright
-   data-parallax         the picture inside moves slower than the page
+   data-parallax         the picture inside moves slower than the page, not on touch screens
    data-grow             opens from left to right
    data-draw             a line (with pathLength 1) draws itself while scrolling, "play" by itself once in view
    data-leave="fade"     rises and fades while its section leaves at the top, "near" comes closer
+                         (not on touch screens)
    data-lag              a column that moves against the ones beside it, only where columns are side by side
    data-count            the number inside counts up
    Sections in [data-under] stand still: they are uncovered by the one above, see Curtains.
@@ -39,6 +40,8 @@ export default function useMotion(ref) {
     media.add(
       '(prefers-reduced-motion: no-preference)',
       (context) => {
+        /* Phones: less to paint while the finger scrolls. */
+        const touch = matchMedia('(pointer: coarse)').matches
         /* The part of the page that is being prepared, see "prepare" below. */
         let part = root
         const each = (name, run) => {
@@ -57,12 +60,12 @@ export default function useMotion(ref) {
         })
 
         /* Plays while the trigger is on screen and runs backwards, a little faster, when it leaves
-           at the top or at the bottom. */
+           at the top or at the bottom. On touch screens it starts sooner and closes out of sight. */
         const whileSeen = (animation, trigger, start, end = 'bottom 35%') =>
           ScrollTrigger.create({
             trigger,
-            start,
-            end,
+            start: touch ? 'top 95%' : start,
+            end: touch ? 'bottom top' : end,
             onToggle: ({ isActive }) =>
               isActive ? animation.timeScale(1).play() : animation.timeScale(1.4).reverse(),
           })
@@ -136,6 +139,7 @@ export default function useMotion(ref) {
           })
 
           each('parallax', (el) => {
+            if (touch) return
             gsap.fromTo(
               el.querySelector('img'),
               { yPercent: -8, scale: 1.18 },
@@ -174,6 +178,7 @@ export default function useMotion(ref) {
 
           each('leave', (el, way) => {
             const fades = way === 'fade'
+            if (touch && !fades) return
             gsap.to(el, {
               ...(fades ? { y: -60, opacity: 0 } : { scale: 1.09, transformOrigin: '50% 100%' }),
               ease: 'none',

@@ -4,6 +4,7 @@ import table from '@/assets/images/home/photos/table.webp'
 import PillLink from '@/components/ui/PillLink'
 import SectionTitle from '@/components/ui/SectionTitle'
 import { PATHS } from '@/constants/navigation'
+import useResting from '@/hooks/useResting'
 import useSeen from '@/hooks/useSeen'
 import styles from './About.module.css'
 
@@ -30,8 +31,11 @@ function Belief() {
 }
 
 export default function About() {
+  const ref = useRef(null)
+  useResting(ref)
+
   return (
-    <section className={styles.about} aria-labelledby="about-title">
+    <section ref={ref} className={styles.about} aria-labelledby="about-title">
       <div className="page-container">
         <div className={styles.intro}>
           <div className={styles.pictures}>

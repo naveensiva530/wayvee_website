@@ -6,15 +6,18 @@ import 'lenis/dist/lenis.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
+/* The speed of all GSAP motion on the site: 1 is as written in the code, more is faster. */
+gsap.globalTimeline.timeScale(1.5)
+
 /* The smooth scroll of the page that is open now, if it has one. */
 let active = null
 
 /* The mouse wheel moves the page softly instead of in steps, in time with all GSAP motion.
-   Touch screens keep their own scrolling, which is smooth already. */
+   Touch screens keep their own scrolling: Lenis would make every touch wait for JavaScript. */
 export default function useSmoothScroll() {
   useEffect(() => {
     const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
       const lenis = new Lenis({ lerp: 0.17 })
       const tick = (seconds) => lenis.raf(seconds * 1000)
       lenis.on('scroll', ScrollTrigger.update)
@@ -35,6 +38,10 @@ export default function useSmoothScroll() {
 /* Goes to an element, or to the top (0): softly within a page, at once on a new page. */
 export function scrollToPlace(target, soft) {
   if (active) active.scrollTo(target, { immediate: !soft, force: true, duration: 0.5 })
-  else if (target) target.scrollIntoView()
-  else window.scrollTo(0, 0)
+  else {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior = soft && !calm ? 'smooth' : 'instant'
+    if (target) target.scrollIntoView({ behavior })
+    else window.scrollTo({ top: 0, behavior })
+  }
 }

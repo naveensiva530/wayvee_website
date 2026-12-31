@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import earth from '@/assets/images/odoo/earth.webp'
+import useResting from '@/hooks/useResting'
 import { COUNTRIES } from './countries'
 import styles from './Value.module.css'
 
@@ -16,6 +17,8 @@ const FLIGHT_SECONDS = 2
    a flat map stands in the same place, so the height of the page never changes. */
 export default function Globe({ country }) {
   const canvasRef = useRef(null)
+  const ref = useRef(null)
+  useResting(ref)
   const [globe, setGlobe] = useState(null)
   const [flying, setFlying] = useState(false)
 
@@ -55,7 +58,7 @@ export default function Globe({ country }) {
   }, [globe, country])
 
   return (
-    <div className={styles.globe} aria-hidden="true">
+    <div ref={ref} className={styles.globe} aria-hidden="true">
       {!globe && (
         <div
           className={styles.map}
