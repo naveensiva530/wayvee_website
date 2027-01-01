@@ -36,17 +36,26 @@ export default function Globe({ country }) {
         /* No 3D here: the flat map stays. */
       }
     }
+    /* Building the globe takes a moment, so it waits until the page has stood still for a while. */
+    let timer = 0
+    const wait = (place = -1, still = 0) => {
+      const now = window.scrollY
+      const rests = now === place ? still + 1 : 0
+      if (rests === 4) load()
+      else timer = setTimeout(wait, 150, now, rests)
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return
         observer.disconnect()
-        load()
+        wait()
       },
       { rootMargin: '900px 0px' },
     )
     observer.observe(canvasRef.current)
     return () => {
       cancelled = true
+      clearTimeout(timer)
       observer.disconnect()
       created?.dispose()
     }

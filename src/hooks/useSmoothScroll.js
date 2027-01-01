@@ -7,7 +7,7 @@ import 'lenis/dist/lenis.css'
 gsap.registerPlugin(ScrollTrigger)
 
 /* The speed of all GSAP motion on the site: 1 is as written in the code, more is faster. */
-gsap.globalTimeline.timeScale(1.5)
+gsap.globalTimeline.timeScale(1.8)
 
 /* The smooth scroll of the page that is open now, if it has one. */
 let active = null
@@ -17,8 +17,9 @@ let active = null
 export default function useSmoothScroll() {
   useEffect(() => {
     const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
-      const lenis = new Lenis({ lerp: 0.17 })
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      if (matchMedia('(pointer: coarse)').matches) return undefined
+      const lenis = new Lenis({ lerp: 0.12 })
       const tick = (seconds) => lenis.raf(seconds * 1000)
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)

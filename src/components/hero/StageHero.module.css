@@ -46,7 +46,7 @@
 
 .line {
   display: block;
-  animation: reveal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: reveal 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .highlight {
@@ -59,7 +59,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  animation: reveal 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation: reveal 0.32s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 .actions a {

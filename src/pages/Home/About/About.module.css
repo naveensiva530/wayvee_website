@@ -152,7 +152,7 @@
 
 .seen .drawn path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.6s 0.45s cubic-bezier(0.5, 0, 0.2, 1);
+  transition: stroke-dashoffset 0.5s 0.35s cubic-bezier(0.5, 0, 0.2, 1);
 }
 
 @media (min-width: 900px) {

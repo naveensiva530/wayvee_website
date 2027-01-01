@@ -76,7 +76,16 @@ export default function useMotion(ref) {
           const split = new SplitText(el, { type: 'words,chars' })
           splits.push(split)
           gsap.set(el, { clearProps: 'opacity' })
-          gsap.from(split.chars, { x: 50, opacity: 0, duration: 0.25, stagger: 0.007, ease: 'power2.out' })
+          /* Not with GSAP: it reads the style of every letter first, which stops the scrolling
+             for up to half a second. The browser moves them without that. */
+          split.chars.forEach((char, index) =>
+            char.animate([{ opacity: 0, transform: 'translateX(50px)' }, { opacity: 1, transform: 'none' }], {
+              duration: 170,
+              delay: index * 4,
+              easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+              fill: 'backwards',
+            }),
+          )
         }
 
         const moveAll = () => {

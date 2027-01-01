@@ -7,7 +7,7 @@
 }
 
 .screen {
-  /* All sizes of the round photos follow this one. */
+  /* All sizes of the round logos follow this one. */
   --face: clamp(104px, min(24svh, 34vw), 190px);
   --top: clamp(84px, 12svh, 130px);
   --title-size: clamp(1.625rem, min(3.8vw, 5.8svh), 3.5rem);
@@ -67,7 +67,7 @@
 .cards {
   --card: min(420px, 82vw);
   position: relative;
-  /* What the label, two lines of title, the round photos and the spaces leave over. */
+  /* What the label, two lines of title, the round logos and the spaces leave over. */
   height: clamp(
     186px,
     calc(
@@ -85,7 +85,7 @@
   inset: 0 auto 0 50%;
   width: var(--card);
   transform: translateX(calc(-50% + var(--place) * (100% + 28px)));
-  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 /* These jump from one end to the other, out of sight. */
@@ -111,10 +111,12 @@
   background: #f3eefe;
 }
 
-.cards blockquote {
+.cards blockquote,
+.cards p {
   margin: 0;
-  font-size: clamp(1.0625rem, 2.7svh, 1.25rem);
-  line-height: 1.5;
+  font-size: clamp(1.125rem, 3svh, 1.4375rem);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .cards figcaption {
@@ -124,12 +126,22 @@
   font-size: 0.9375rem;
 }
 
-.cards figcaption img {
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--color-purple);
-  border-radius: 50%;
-  object-fit: cover;
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.logo img {
+  width: auto;
+  max-width: 96px;
+  height: auto;
+  max-height: 30px;
 }
 
 .cards strong {
@@ -137,7 +149,7 @@
   font: 700 1.0625rem/1.4 var(--font-heading);
 }
 
-/* The round photos, smaller towards the ends */
+/* The round logos, smaller towards the ends */
 .faces {
   position: relative;
   height: var(--face);
@@ -154,8 +166,8 @@
   aspect-ratio: 1;
   transform: translate(calc(-50% + var(--side) * var(--away) * var(--face)), -50%);
   transition:
-    transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1),
-    width 0.55s cubic-bezier(0.3, 0.7, 0.2, 1),
+    transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.45s cubic-bezier(0.3, 0.7, 0.2, 1),
     opacity 0.4s;
 }
 
@@ -188,7 +200,7 @@
   padding: 0;
   border: 6px solid #f3eefe;
   border-radius: 50%;
-  background: #f3eefe;
+  background: #ffffff;
   cursor: pointer;
   transition: border-color 0.5s;
 }
@@ -202,19 +214,30 @@
   outline-offset: 2px;
 }
 
-.faces img {
+.faces img,
+.faces b {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  transition: scale 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  box-sizing: border-box;
+  padding: 16%;
+  object-fit: contain;
+  transition: scale 0.38s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
-/* The photo of the chosen one makes room for the name around it. */
-.faces .far0 img {
-  scale: 0.54;
+.faces b {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--color-navy);
+  font: 700 calc(var(--face) * var(--size) * 0.19) var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* The logo of the chosen one makes room for the name around it. */
+.faces .far0 :is(img, b) {
+  scale: 0.72;
 }
 
 .faces svg {

@@ -8,17 +8,20 @@ import styles from './Testimonials.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* Every review has several places in the row, so that the row never ends. */
+/* Every client has several places in the row, so that the row never ends. */
 const PLACES = 8
 const SECONDS = 4
 
+/* The name as often as it fits around a round logo. */
+const around = (name) => `${name} ✦ `.repeat(Math.max(1, Math.round(30 / (name.length + 3))))
+
 /* Shown twice, exactly on top of each other: navy on white, and white on the colour. */
-function Title({ text, hidden }) {
+function Title({ label, text, hidden }) {
   return (
     <div className={styles.title} aria-hidden={hidden || undefined}>
       <SectionTitle
         id={hidden ? undefined : 'testimonials-title'}
-        label="What clients say about us"
+        label={label}
         first={text[0]}
         second={text[1]}
         centred
@@ -29,11 +32,15 @@ function Title({ text, hidden }) {
 }
 
 /* The section starts in full colour. While it stands still, the colour shrinks into a circle and
-   leaves white. Cards move by themselves; the round photos below choose one. */
+   leaves white. Cards move by themselves; the round logos below choose one. */
 export default function Testimonials({
   items = TESTIMONIALS,
-  title = ['We are proud of the businesses we work with.', 'Hear from them how it went.'],
 }) {
+  const reviewed = items.some(({ quote }) => quote)
+  const label = reviewed ? 'What clients say about us' : 'Our clients'
+  const title = reviewed
+    ? ['We are proud of the businesses we work with.', 'Hear from them how it went.']
+    : ['We are proud of the businesses', 'we work with.']
   const count = items.length
   const all = Array.from({ length: Math.ceil(PLACES / count) }, () => items).flat()
   const half = Math.floor(all.length / 2)
@@ -88,9 +95,9 @@ export default function Testimonials({
   return (
     <section ref={sectionRef} className={styles.testimonials} aria-labelledby="testimonials-title">
       <div className={styles.screen}>
-        <Title text={title} />
+        <Title label={label} text={title} />
         <div ref={colourRef} className={styles.colour} aria-hidden="true">
-          <Title text={title} hidden />
+          <Title label={label} text={title} hidden />
         </div>
         <div
           className={styles.reviews}
@@ -107,7 +114,7 @@ export default function Testimonials({
               if (Math.abs(moved) > 40) setTurn(turn - Math.sign(moved))
             }}
           >
-            {slots.map(({ slot, place, quote, name, role, service, photo }) => (
+            {slots.map(({ slot, place, quote, person, name, about, logo }) => (
               <li
                 key={slot}
                 style={{ '--place': place }}
@@ -116,12 +123,16 @@ export default function Testimonials({
                 aria-hidden={place !== 0 || undefined}
               >
                 <figure>
-                  <blockquote>{quote}</blockquote>
+                  {quote ? <blockquote>{quote}</blockquote> : <p>{about}</p>}
                   <figcaption>
-                    <img loading="lazy" src={photo} alt="" draggable="false" />
+                    {logo && (
+                      <span className={styles.logo}>
+                        <img loading="lazy" src={logo} alt="" draggable="false" />
+                      </span>
+                    )}
                     <span>
                       <strong>{name}</strong>
-                      {role}, {service}
+                      {quote && person}
                     </span>
                   </figcaption>
                 </figure>
@@ -129,7 +140,7 @@ export default function Testimonials({
             ))}
           </ul>
           <ul className={styles.faces}>
-            {slots.map(({ slot, place, name, role, service, photo }) => (
+            {slots.map(({ slot, place, name, logo }) => (
               <li
                 key={slot}
                 className={styles[`far${Math.abs(place)}`]}
@@ -137,17 +148,17 @@ export default function Testimonials({
               >
                 <button
                   type="button"
-                  aria-label={`Review ${(slot % count) + 1}, ${service}`}
+                  aria-label={name}
                   aria-current={place === 0 || undefined}
                   tabIndex={place >= 0 && place < count ? 0 : -1}
                   aria-hidden={place < 0 || undefined}
                   onClick={() => setTurn(turn + place)}
                 >
-                  <img loading="lazy" src={photo} alt="" />
+                  {logo ? <img loading="lazy" src={logo} alt="" /> : <b>{name}</b>}
                   <svg viewBox="0 0 200 200" aria-hidden="true">
                     <path id={`face-${slot}`} d="M100 100m-69 0a69 69 0 1 1 138 0a69 69 0 1 1-138 0" fill="none" />
                     <text textLength="428" lengthAdjust="spacing">
-                      <textPath href={`#face-${slot}`}>{`${name} ✦ ${role} ✦ `}</textPath>
+                      <textPath href={`#face-${slot}`}>{around(name)}</textPath>
                     </text>
                   </svg>
                 </button>

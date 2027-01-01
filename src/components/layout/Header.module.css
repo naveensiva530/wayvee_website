@@ -287,7 +287,7 @@
     visibility: visible;
     clip-path: inset(0 -50px -70px);
     transition:
-      clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.25s cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s;
   }
 
@@ -328,7 +328,7 @@
       background-color 0.2s,
       color 0.2s,
       opacity 0.2s var(--wait),
-      transform 0.28s var(--wait) cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.24s var(--wait) cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .group li:nth-child(2) {
