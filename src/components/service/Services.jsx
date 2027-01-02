@@ -2,8 +2,8 @@ import SectionTitle from '@/components/ui/SectionTitle'
 import styles from './Services.module.css'
 
 /* Same format as the services on the home page: photo and words change sides, a line joins them.
-   items: { name, text, points, photo }. children: what follows the rows */
-export default function Services({ label, title: [first, second], intro, items, children }) {
+   items: { name, text, points, photo }. pointsTitle: a heading above the points. children: what follows the rows */
+export default function Services({ label, title: [first, second], intro, items, pointsTitle, children }) {
   return (
     <section className={styles.services} aria-labelledby="services-title">
       <div className="page-container">
@@ -27,6 +27,7 @@ export default function Services({ label, title: [first, second], intro, items, 
             <div className={styles.words} data-fade={index % 2 ? 'left' : 'right'} data-delay="0.3">
               <h3>{name}</h3>
               <p>{text}</p>
+              {pointsTitle && <h4>{pointsTitle}</h4>}
               <ul>
                 {points.map((point) => (
                   <li key={point}>

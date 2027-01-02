@@ -66,6 +66,7 @@ export default function DigitalMarketing() {
         label="Our services"
         title={['Everything your growth needs,', 'from one team']}
         items={SERVICES}
+        pointsTitle="Key services"
       >
         <Cards items={MORE_SERVICES} />
       </Services>
@@ -87,9 +88,9 @@ export default function DigitalMarketing() {
       <Faq questions={QUESTIONS} title={['Questions we', 'hear often']} to={CONSULTATION} />
       <Closing
         label="Free consultation"
-        title={['Let’s work', 'together']}
-        text="Tell us about your business and what you want to achieve. We will call you to understand your goals and suggest the right next step."
-        action="Get Free Consultation"
+        title={['Ready to Grow', 'Your Business?']}
+        text="Let’s build a digital strategy that connects your brand with the right audience and turns opportunities into business growth."
+        action="Book a Consultation"
       />
     </div>
   )

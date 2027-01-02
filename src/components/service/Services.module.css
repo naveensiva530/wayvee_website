@@ -47,6 +47,12 @@
   font-size: 1.0625rem;
 }
 
+.words h4 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
 .words ul {
   display: grid;
   gap: 12px 20px;
