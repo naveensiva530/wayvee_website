@@ -11,3 +11,8 @@
   color: #4a5063;
   font-size: 1.1875rem;
 }
+
+/* Phone and mail stand in the middle like the words above them. */
+.closing address {
+  justify-content: center;
+}

@@ -41,7 +41,7 @@
   outline-offset: 2px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .details {
     display: flex;
     flex-wrap: wrap;

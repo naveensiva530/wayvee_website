@@ -25,11 +25,11 @@
     color var(--fold);
 }
 
-.item:not([data-open]):hover {
+.item:not([data-unfolded]):hover {
   background: #e2d6fb;
 }
 
-.item[data-open] {
+.item[data-unfolded] {
   background: var(--color-purple);
   color: #ffffff;
 }
@@ -45,7 +45,7 @@
     visibility 0.32s;
 }
 
-.item[data-open] .answer {
+.item[data-unfolded] .answer {
   grid-template-rows: 1fr;
   visibility: visible;
 }
@@ -97,7 +97,7 @@
   transition: rotate var(--fold);
 }
 
-.item[data-open] .sign {
+.item[data-unfolded] .sign {
   rotate: 135deg;
 }
 
@@ -121,7 +121,7 @@
 }
 
 /* The words come in once there is room for them. */
-.item[data-open] p {
+.item[data-unfolded] p {
   opacity: 1;
   translate: 0;
   transition:
@@ -138,6 +138,12 @@
   margin: 0 0 20px;
   font-size: 1.125rem;
   line-height: 1.5;
+}
+
+@media (max-width: 599px) {
+  .item p {
+    padding-right: 24px;
+  }
 }
 
 @media (min-width: 900px) {
@@ -170,7 +176,7 @@
   .item,
   .answer,
   .item p,
-  .item[data-open] p,
+  .item[data-unfolded] p,
   .sign {
     transition: none;
   }

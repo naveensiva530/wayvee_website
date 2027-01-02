@@ -123,9 +123,13 @@
 .services a {
   display: block;
   width: fit-content;
-  margin-top: 14px;
+  padding-block: 7px;
   font-size: 1.0625rem;
   line-height: 1.4;
+}
+
+.footer .services h2 {
+  margin-bottom: 7px;
 }
 
 .menu a {
@@ -158,6 +162,15 @@
   color: #b48cff;
   vertical-align: -0.05em;
   transition: transform 0.3s;
+}
+
+/* The arrow takes no room in the line, so it never lands alone on the next one. */
+.services a {
+  padding-right: 1.15em;
+}
+
+.services a svg {
+  margin-right: -1.15em;
 }
 
 .services a:hover svg,
@@ -298,7 +311,12 @@
   .contact,
   .services,
   .menu {
-    padding-left: clamp(20px, 3.2vw, 50px);
+    padding-left: clamp(20px, 2.4vw, 50px);
+  }
+
+  /* The longest name fits on one line from 1280 pixels on. */
+  .services a {
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
   }
 
   .offer {

@@ -22,7 +22,7 @@ export default function Faq({ questions = QUESTIONS, title: [first, second] = ['
           {questions.map(({ question, answer }, index) => {
             const isOpen = index === open
             return (
-              <div key={question} className={styles.item} data-open={isOpen || undefined} data-fade="up">
+              <div key={question} className={styles.item} data-unfolded={isOpen || undefined} data-fade="up">
                 <h3>
                   <button
                     type="button"

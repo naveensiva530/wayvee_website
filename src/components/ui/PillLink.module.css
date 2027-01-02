@@ -85,6 +85,14 @@
   outline-color: #ffffff;
 }
 
+/* The longest labels stay on one line on a phone. */
+@media (max-width: 479px) {
+  .text {
+    padding-inline: 18px;
+    font-size: 0.9375rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .link {
     --move: 0s;

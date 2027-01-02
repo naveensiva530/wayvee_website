@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 
 /* How far a picture is closed before it opens. */
 const CLOSED = { sides: 'inset(0% 50% 0% 50% round 24px)', middle: 'inset(50% 0% 50% 0% round 24px)' }
-const SIDES = { up: { y: 40 }, left: { x: -60 }, right: { x: 60 } }
+const SIDES = { up: { y: 40 }, left: { x: -40 }, right: { x: 40 } }
 
 /* The delays in the pages are written for calm motion; everything runs much faster now. */
 const delayOf = (el) => Number(el.dataset.delay ?? 0) * 0.2
@@ -42,6 +42,9 @@ export default function useMotion(ref) {
       (context) => {
         /* Phones: less to paint while the finger scrolls. */
         const touch = matchMedia('(pointer: coarse)').matches
+        /* Where everything stands in one column there is no room to come in from the side:
+           the words would be cut off at the edge of the screen. */
+        const narrow = window.innerWidth < 1000
         /* The part of the page that is being prepared, see "prepare" below. */
         let part = root
         const each = (name, run) => {
@@ -101,7 +104,7 @@ export default function useMotion(ref) {
 
           each('fade', (el, side) => {
             gsap.from(el, {
-              ...SIDES[side],
+              ...SIDES[narrow ? 'up' : side],
               opacity: 0,
               duration: 0.3,
               delay: delayOf(el),

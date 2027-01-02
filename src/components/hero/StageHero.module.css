@@ -205,6 +205,23 @@
   }
 }
 
+/* A phone held sideways: the people are in view together with the title. */
+@media (max-width: 999px) and (max-height: 500px) {
+  .hero {
+    padding-top: calc(var(--header-height) + 24px);
+  }
+
+  .title {
+    margin-bottom: 16px;
+    font-size: clamp(1.5rem, 8.4svh, 2.25rem);
+  }
+
+  .scene {
+    --size: min(80vw, 620px);
+    margin-top: calc(var(--size) * -0.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .line,
   .actions {

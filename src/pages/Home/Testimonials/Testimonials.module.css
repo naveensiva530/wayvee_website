@@ -96,6 +96,7 @@
 .cards figure {
   display: flex;
   flex-direction: column;
+  gap: 14px;
   justify-content: space-between;
   height: 100%;
   box-sizing: border-box;
@@ -114,7 +115,7 @@
 .cards blockquote,
 .cards p {
   margin: 0;
-  font-size: clamp(1.125rem, 3svh, 1.4375rem);
+  font-size: clamp(1rem, min(3svh, 5.1vw), 1.4375rem);
   font-weight: 500;
   line-height: 1.4;
 }
